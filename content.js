@@ -1,6 +1,6 @@
 /* =====================================================================
    CONTENU DU SITE — Chaque Sourire Compte
-   Généré par l'espace administrateur le 15/12/2026 20:52:28.
+   Généré par l'espace administrateur le 15/12/2026 20:58:51.
    Ne pas modifier à la main : utilisez admin.html.
    ===================================================================== */
 window.SITE_CONTENT = {
@@ -35,9 +35,9 @@ window.SITE_CONTENT = {
     }
   },
   "chiffres": {
-    "membres": 150,
-    "abonnes_instagram": 978,
-    "abonnes_tiktok": 2028,
+    "membres": 151,
+    "abonnes_instagram": 983,
+    "abonnes_tiktok": 2031,
     "abonnes_facebook": 634,
     "mis_a_jour_le": "2026-12-15",
     "url_compteur_auto": ""
