@@ -7,8 +7,7 @@
 | `index.html` | Le site public |
 | `admin.html` | L'espace administrateur du bureau |
 | `content.js` | **Tous les textes, chiffres et photos du site** (créé par l'espace admin) |
-| `assets/` | Mise en page, scripts, logo (ne pas toucher) |
-| `images/` | Dossier facultatif pour y déposer des photos |
+| autres fichiers (.css, .js, .png) | Mise en page, scripts, logo (ne pas toucher) |
 
 ## Voir le site
 

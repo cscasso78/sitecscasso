@@ -26,7 +26,7 @@
   const lienExt = (url) => (url ? `href="${esc(url)}" target="_blank" rel="noopener"` : '');
   const photo = (src, alt, sombre) =>
     src ? `<img src="${esc(src)}" alt="${esc(alt || '')}" loading="lazy">`
-        : `<div class="ph${sombre ? ' sombre' : ''}" role="img" aria-label="${esc(alt || 'Photo à venir')}"><img src="assets/img/${sombre ? 'embleme-clair' : 'embleme-bordeaux'}.png" alt=""></div>`;
+        : `<div class="ph${sombre ? ' sombre' : ''}" role="img" aria-label="${esc(alt || 'Photo à venir')}"><img src="${sombre ? 'embleme-clair' : 'embleme-bordeaux'}.png" alt=""></div>`;
 
   /* --- Textes simples --- */
   document.querySelectorAll('[data-texte]').forEach((el) => { el.textContent = lire(el.dataset.texte); });
