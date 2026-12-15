@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chaque Sourire Compte — Association solidaire</title>
+<meta name="description" content="Chaque Sourire Compte, association solidaire fondée par des jeunes le 25 mars 2025. Maraudes, collectes, éducation, social, prévention et missions humanitaires, dans le Mantois, à Paris et à l'international.">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="entete" id="entete">
+  <nav class="wrap nav" aria-label="Navigation principale">
+    <a href="#haut" class="marque">
+      <img class="logo-clair" src="assets/img/logo-clair.png" alt="">
+      <img class="logo-sombre" src="assets/img/logo-bordeaux.png" alt="">
+      <span>Chaque Sourire Compte</span>
+    </a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#association">L'association</a></li>
+      <li><a href="#histoire">Notre histoire</a></li>
+      <li><a href="#poles">Nos pôles</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#partenaires">Partenaires</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#soutenir" class="btn btn-bordeaux">Nous soutenir</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="haut">
+
+  <!-- ACCUEIL -->
+  <section class="accueil" id="accueil">
+    <div class="wrap accueil-grille">
+      <div class="apparait">
+        <div class="sur-titre">Association solidaire · fondée en 2025</div>
+        <h1>Parce que <em>chaque sourire</em> compte.</h1>
+        <p class="accroche" data-texte="meta.accroche"></p>
+        <div class="accueil-actions">
+          <a href="#soutenir" class="btn btn-or" data-icone="coeur">Faire un don</a>
+          <a href="#poles" class="btn btn-contour-clair">Découvrir nos pôles</a>
+        </div>
+        <div class="accueil-zone" data-icone-avant="lieu"><span data-texte="meta.zone"></span></div>
+      </div>
+      <div class="medaillon apparait" aria-hidden="true">
+        <img src="assets/img/logo-clair.png" alt="">
+      </div>
+    </div>
+  </section>
+
+  <!-- CHIFFRES -->
+  <section class="chiffres" aria-label="L'association en chiffres">
+    <div class="wrap">
+      <div class="chiffres-grille" id="chiffres"></div>
+      <p class="chiffres-note" id="chiffres-note"></p>
+    </div>
+  </section>
+
+  <!-- L'ASSOCIATION -->
+  <section id="association">
+    <div class="wrap apropos-grille">
+      <div class="apropos-texte apparait">
+        <div class="sur-titre">L'association</div>
+        <h2 data-texte="apropos.titre"></h2>
+        <div id="apropos-texte"></div>
+      </div>
+      <div class="valeurs apparait" id="valeurs"></div>
+    </div>
+  </section>
+
+  <!-- HISTOIRE -->
+  <section class="histoire" id="histoire">
+    <div class="wrap">
+      <div class="apparait">
+        <div class="sur-titre">Notre histoire</div>
+        <h2>De quelques jeunes à 150 bénévoles</h2>
+        <p class="intro" data-texte="histoire.intro"></p>
+      </div>
+      <div class="frise" id="frise"></div>
+    </div>
+  </section>
+
+  <!-- PÔLES -->
+  <section id="poles">
+    <div class="wrap">
+      <div class="entete-section centre apparait">
+        <div class="sur-titre">Nos pôles d'action</div>
+        <h2>Six pôles, un même engagement</h2>
+        <p class="intro">Chaque bénévole rejoint le pôle qui lui correspond. Cliquez sur un pôle pour découvrir ses missions, ses actions et ses photos.</p>
+      </div>
+      <div class="poles-grille apparait" id="poles-grille"></div>
+    </div>
+  </section>
+
+  <!-- TERRITOIRES -->
+  <section class="territoires" id="territoires">
+    <div class="wrap">
+      <div class="entete-section apparait">
+        <div class="sur-titre">Où nous agissons</div>
+        <h2>Du Mantois à Paris, et bientôt Créteil</h2>
+        <p class="intro">Nos actions se concentrent dans le Mantois et à Paris. L'ouverture prochaine d'un local et le lancement d'actions à Créteil nous permettront d'aller plus loin.</p>
+      </div>
+      <div class="territoires-grille apparait" id="territoires-grille"></div>
+    </div>
+  </section>
+
+  <!-- PROJETS -->
+  <section id="projets">
+    <div class="wrap">
+      <div class="entete-section apparait">
+        <div class="sur-titre">Nos projets</div>
+        <h2>Missions humanitaires 2027</h2>
+        <p class="intro">Deux missions sont en préparation. Chaque don, chaque collecte et chaque partage nous rapproche du départ.</p>
+      </div>
+      <div class="projets-liste" id="projets-liste"></div>
+    </div>
+  </section>
+
+  <!-- PARTENAIRES -->
+  <section class="partenaires" id="partenaires">
+    <div class="wrap">
+      <div class="entete-section centre apparait">
+        <div class="sur-titre">Ils nous accompagnent</div>
+        <h2>Nos partenaires</h2>
+        <p class="intro">Enseignes et associations, en France comme à l'étranger : merci à ceux qui rendent nos actions possibles.</p>
+      </div>
+      <div class="apparait">
+        <h3 class="groupe-titre">Enseignes partenaires</h3>
+        <div class="enseignes" id="enseignes"></div>
+        <h3 class="groupe-titre">Associations partenaires</h3>
+        <div class="associations" id="associations"></div>
+        <p class="devenir-partenaire">Vous représentez une entreprise ou une association ? <a href="#contact">Devenons partenaires.</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOUTENIR -->
+  <section class="soutenir" id="soutenir">
+    <div class="wrap">
+      <div class="apparait">
+        <div class="sur-titre">Nous soutenir</div>
+        <h2>Agir à nos côtés</h2>
+        <p class="intro">Un don, une adhésion, quelques heures de bénévolat ou un partenariat : chaque contribution compte.</p>
+      </div>
+      <div class="soutien-grille apparait" id="soutien-grille"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="entete-section apparait">
+        <div class="sur-titre">Contact</div>
+        <h2>Restons en lien</h2>
+        <p class="intro">Une question, une envie de rejoindre l'aventure ou un projet de partenariat ? Écrivez-nous ou suivez nos actions sur les réseaux.</p>
+      </div>
+      <div class="contact-grille apparait">
+        <div class="email-bloc">
+          <h3>Écrivez-nous</h3>
+          <p>Nous répondons à toutes les demandes : bénévolat, partenariats, presse ou simples questions.</p>
+          <a class="mail" id="lien-email" href="#"></a>
+        </div>
+        <div class="reseaux" id="reseaux"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Page détaillée d'un pôle (se déplie au clic) -->
+<div class="panneau" id="panneau" role="dialog" aria-modal="true" aria-labelledby="panneau-titre"></div>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied-grille">
+      <div>
+        <a href="#haut" class="marque"><img src="assets/img/logo-clair.png" alt=""><span>Chaque Sourire Compte</span></a>
+        <p data-texte="meta.slogan"></p>
+      </div>
+      <div>
+        <h4>Le site</h4>
+        <ul>
+          <li><a href="#association">L'association</a></li>
+          <li><a href="#histoire">Notre histoire</a></li>
+          <li><a href="#poles">Nos pôles</a></li>
+          <li><a href="#projets">Projets</a></li>
+          <li><a href="#partenaires">Partenaires</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Nous suivre</h4>
+        <ul id="pied-reseaux"></ul>
+      </div>
+    </div>
+    <div class="pied-bas">
+      <span>© <span id="annee"></span> Chaque Sourire Compte — Tous droits réservés</span>
+      <a href="admin.html">Espace administrateur</a>
+    </div>
+  </div>
+</footer>
+
+<script src="content.js"></script>
+<script src="assets/js/icones.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
