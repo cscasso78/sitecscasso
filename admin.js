@@ -16,11 +16,11 @@
   const CLE_JETON = 'csc_jeton_github';
 
   const clone = (o) => JSON.parse(JSON.stringify(o));
-  const publie = clone(window.SITE_CONTENT || {});
+  const publie = window.CSC_MIGRER(clone(window.SITE_CONTENT || {}));
   let d = clone(publie);
   try {
     const b = localStorage.getItem(CLE_BROUILLON);
-    if (b) d = JSON.parse(b);
+    if (b) d = window.CSC_MIGRER(JSON.parse(b));
   } catch (e) { /* brouillon illisible : on repart de la version publiée */ }
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -97,17 +97,25 @@
       ] },
 
     { id: 'chiffres', titre: 'Chiffres & abonnés', icone: 'utilisateurs',
-      aide: 'Les chiffres affichés dans le bandeau sous l\'accueil et dans la rubrique Contact. Un chiffre à 0 n\'est pas affiché.',
+      aide: 'Les chiffres du bandeau sous l\'accueil. Vous pouvez en ajouter, en supprimer et changer leur ordre avec les flèches. Un chiffre à 0 n\'est pas affiché.',
       blocs: [
-        { titre: 'Chiffres clés', grille: true, champs: [
-          { c: 'chiffres.membres', l: 'Nombre de membres', t: 'number' },
-          { c: 'chiffres.mis_a_jour_le', l: 'Chiffres relevés le', t: 'date', aide: 'Pensez à mettre la date du jour quand vous changez les abonnés.' },
-          { c: 'chiffres.abonnes_instagram', l: 'Abonnés Instagram', t: 'number' },
-          { c: 'chiffres.abonnes_tiktok', l: 'Abonnés TikTok', t: 'number' },
-          { c: 'chiffres.abonnes_facebook', l: 'Abonnés Facebook', t: 'number', aide: '0 = non affiché.' }
+        { titre: 'Les chiffres affichés', champs: [
+          { c: 'chiffres.compteurs', t: 'liste', element: 'Chiffre', titreElement: 'libelle', sousTitre: 'valeur',
+            nouveau: { libelle: '', valeur: 0, avant: '', apres: '', reseau: '' },
+            champs: [
+              { c: 'libelle', l: 'Intitulé', aide: 'Ex. : Personnes aidées, Membres, Abonnés Snapchat…' },
+              { c: 'valeur', l: 'Nombre', t: 'number' },
+              { c: 'avant', l: 'Texte avant le nombre (facultatif)', aide: 'Ex. : « + de »' },
+              { c: 'apres', l: 'Texte après le nombre (facultatif)', aide: 'Ex. : « + » pour afficher 13 000+' },
+              { c: 'reseau', l: 'Lié à un réseau social ?', t: 'select', aide: 'Si oui, ce chiffre s\'affiche aussi dans la rubrique Contact et peut être mis à jour automatiquement.',
+                options: [['', 'Non'], ['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['facebook', 'Facebook'], ['snapchat', 'Snapchat']] }
+            ] }
         ] },
-        { titre: 'Mise à jour automatique (avancé)', aide: 'Si un service de comptage automatique est mis en place un jour, collez ici son adresse. Le site ira y chercher les chiffres à chaque visite. Laissez vide sinon.', champs: [
-          { c: 'chiffres.url_compteur_auto', l: 'Adresse du service de comptage', t: 'url', aide: 'Le service doit renvoyer : {"instagram": 1000, "tiktok": 2000, "facebook": 300}' }
+        { titre: 'Date du relevé', champs: [
+          { c: 'chiffres.mis_a_jour_le', l: 'Chiffres relevés le', t: 'date', aide: 'Pensez à mettre la date du jour quand vous changez les chiffres.' }
+        ] },
+        { titre: 'Mise à jour automatique (avancé)', aide: 'Si un service de comptage automatique est mis en place un jour, collez ici son adresse. Laissez vide sinon.', champs: [
+          { c: 'chiffres.url_compteur_auto', l: 'Adresse du service de comptage', t: 'url', aide: 'Le service doit renvoyer : {"instagram": 1000, "tiktok": 2000, "facebook": 300, "snapchat": 1200}' }
         ] }
       ] },
 
@@ -188,11 +196,18 @@
       ] },
 
     { id: 'partenaires', titre: 'Partenaires', icone: 'poignee',
-      aide: 'Les enseignes et associations partenaires. Sans logo, le nom s\'affiche en toutes lettres.',
+      aide: 'Les enseignes, associations et villes partenaires. Sans logo, le nom s\'affiche en toutes lettres.',
       blocs: [
         { titre: 'Enseignes partenaires', champs: [
           { c: 'partenaires.enseignes', t: 'liste', element: 'Enseigne', titreElement: 'nom', nouveau: { nom: '', logo: '', lien: '' }, champs: [
             { c: 'nom', l: 'Nom' }, { ...image('logo', 'Logo (facultatif)'), logo: true }, { c: 'lien', l: 'Site internet (facultatif)', t: 'url' }
+          ] }
+        ] },
+        { titre: 'Villes qui nous soutiennent', champs: [
+          { c: 'partenaires.villes', t: 'liste', element: 'Ville', titreElement: 'nom', sousTitre: 'departement', nouveau: { nom: '', departement: 'Yvelines (78)', texte: '', logo: '', lien: '' }, champs: [
+            { c: 'nom', l: 'Nom de la ville' }, { c: 'departement', l: 'Département', aide: 'Ex. : Yvelines (78)' },
+            { c: 'texte', l: 'Description (facultatif)', t: 'textarea', court: true },
+            { ...image('logo', 'Blason ou logo (facultatif)'), logo: true }, { c: 'lien', l: 'Site de la mairie (facultatif)', t: 'url' }
           ] }
         ] },
         { titre: 'Associations partenaires', champs: [
@@ -208,7 +223,9 @@
       blocs: [
         { titre: 'Contact', champs: [
           { c: 'contact.email', l: 'E-mail de l\'association', t: 'email' },
-          { c: 'contact.helloasso', l: 'Page HelloAsso (dons et adhésions)', t: 'url' }
+          { c: 'contact.paypal', l: 'Lien PayPal (boutons « Faire un don »)', t: 'url' },
+          { c: 'contact.whatsapp', l: 'Lien du groupe WhatsApp (bouton « Adhérer »)', t: 'url' },
+          { c: 'contact.helloasso', l: 'Page HelloAsso (utilisée si PayPal ou WhatsApp est vide)', t: 'url' }
         ] },
         { titre: 'Réseaux sociaux', aide: 'Laissez le pseudo vide pour masquer un réseau.', grille: true, champs: [
           { c: 'contact.instagram.pseudo', l: 'Instagram — pseudo' }, { c: 'contact.instagram.lien', l: 'Instagram — lien', t: 'url' },
@@ -550,7 +567,7 @@
       const obj = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
       if (!obj.meta || !Array.isArray(obj.poles)) throw new Error();
       if (!confirm('Remplacer le contenu en cours d\'édition par celui de ce fichier ?')) return;
-      d = obj; changement(); toast('Fichier importé. Vérifiez puis publiez.', 'ok'); ouvrir('general');
+      d = window.CSC_MIGRER(obj); changement(); toast('Fichier importé. Vérifiez puis publiez.', 'ok'); ouvrir('general');
     } catch (err) { toast('Ce fichier n\'est pas un content.js valide.', 'erreur'); }
     e.target.value = '';
   });

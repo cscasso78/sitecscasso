@@ -3,8 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chaque Sourire Compte — Association solidaire</title>
+<title>Chaque Sourire Compte — Association solidaire (Mantois, Paris, 78)</title>
 <meta name="description" content="Chaque Sourire Compte, association solidaire fondée par des jeunes le 25 mars 2025. Maraudes, collectes, éducation, social, prévention et missions humanitaires, dans le Mantois, à Paris et à l'international.">
+<link rel="canonical" href="https://cscasso78.github.io/sitecscasso/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1E3B2E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Chaque Sourire Compte">
+<meta property="og:title" content="Chaque Sourire Compte — Association solidaire">
+<meta property="og:description" content="Association solidaire fondée par des jeunes : maraudes, collectes, éducation, prévention et missions humanitaires, dans le Mantois, à Paris et à l'international.">
+<meta property="og:url" content="https://cscasso78.github.io/sitecscasso/">
+<meta property="og:image" content="https://cscasso78.github.io/sitecscasso/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  "name": "Chaque Sourire Compte",
+  "alternateName": ["CSC Asso", "cscasso78", "Chaque Sourire Compte 78"],
+  "url": "https://cscasso78.github.io/sitecscasso/",
+  "logo": "https://cscasso78.github.io/sitecscasso/logo-bordeaux.png",
+  "image": "https://cscasso78.github.io/sitecscasso/og-image.jpg",
+  "description": "Association solidaire fondée par des jeunes le 25 mars 2025 : maraudes, collectes, éducation, social, prévention et missions humanitaires, dans le Mantois, à Paris et à l'international.",
+  "foundingDate": "2025-03-25",
+  "email": "Chaquesourirecompte78@gmail.com",
+  "areaServed": ["Mantois", "Paris", "Yvelines", "Créteil"],
+  "sameAs": [
+    "https://www.instagram.com/cscasso78/",
+    "https://www.tiktok.com/@cscasso78",
+    "https://www.snapchat.com/add/cscasso78",
+    "https://www.helloasso.com/associations/chaque-sourire-compte"
+  ]
+}
+</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,15 +75,15 @@
       <div class="apparait">
         <div class="sur-titre">Association solidaire · fondée en 2025</div>
         <h1>Parce que <em>chaque sourire</em> compte.</h1>
-        <p class="accroche" data-texte="meta.accroche"></p>
+        <p class="accroche" data-texte="meta.accroche">Association solidaire fondée par des jeunes, Chaque Sourire Compte agit dans le Mantois, à Paris et à l'international : maraudes, collectes, éducation, prévention et missions humanitaires.</p>
         <div class="accueil-actions">
-          <a href="#soutenir" class="btn btn-or" data-icone="coeur">Faire un don</a>
-          <a href="#poles" class="btn btn-contour-clair">Découvrir nos pôles</a>
+          <a href="#soutenir" class="btn btn-or" id="btn-don-accueil" data-icone="coeur">Faire un don</a>
+          <a href="#soutenir" class="btn btn-contour-clair" id="btn-rejoindre-accueil">Nous rejoindre</a>
         </div>
         <div class="accueil-zone" data-icone-avant="lieu"><span data-texte="meta.zone"></span></div>
       </div>
-      <div class="medaillon apparait" aria-hidden="true">
-        <img src="logo-clair.png" alt="">
+      <div class="medaillon apparait">
+        <img src="logo-clair.png" alt="Logo de l'association Chaque Sourire Compte">
       </div>
     </div>
   </section>
@@ -67,7 +101,7 @@
     <div class="wrap apropos-grille">
       <div class="apropos-texte apparait">
         <div class="sur-titre">L'association</div>
-        <h2 data-texte="apropos.titre"></h2>
+        <h2 data-texte="apropos.titre">Une association de jeunes, au service de tous</h2>
         <div id="apropos-texte"></div>
       </div>
       <div class="valeurs apparait" id="valeurs"></div>
@@ -128,14 +162,18 @@
       <div class="entete-section centre apparait">
         <div class="sur-titre">Ils nous accompagnent</div>
         <h2>Nos partenaires</h2>
-        <p class="intro">Enseignes et associations, en France comme à l'étranger : merci à ceux qui rendent nos actions possibles.</p>
+        <p class="intro">Enseignes, associations et villes, en France comme à l'étranger : merci à ceux qui rendent nos actions possibles.</p>
       </div>
       <div class="apparait">
         <h3 class="groupe-titre">Enseignes partenaires</h3>
         <div class="enseignes" id="enseignes"></div>
         <h3 class="groupe-titre">Associations partenaires</h3>
         <div class="associations" id="associations"></div>
-        <p class="devenir-partenaire">Vous représentez une entreprise ou une association ? <a href="#contact">Devenons partenaires.</a></p>
+        <div id="bloc-villes">
+          <h3 class="groupe-titre" style="margin-top:70px">Villes qui nous soutiennent</h3>
+          <div class="associations villes" id="villes"></div>
+        </div>
+        <p class="devenir-partenaire">Vous représentez une entreprise, une association ou une commune ? <a href="#contact">Devenons partenaires.</a></p>
       </div>
     </div>
   </section>
@@ -207,6 +245,7 @@
 
 <script src="content.js"></script>
 <script src="icones.js"></script>
+<script src="migration.js"></script>
 <script src="site.js"></script>
 </body>
 </html>

@@ -327,3 +327,4 @@ body.bloque{overflow:hidden}
   .panneau-titre{flex-direction:column;align-items:flex-start}
   .decompte div{padding:10px 14px}
 }
+.associations.villes{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}

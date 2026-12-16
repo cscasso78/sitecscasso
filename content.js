@@ -1,12 +1,14 @@
 /* =====================================================================
    CONTENU DU SITE — Chaque Sourire Compte
-   Généré par l'espace administrateur le 15/12/2026 20:58:51.
-   Ne pas modifier à la main : utilisez admin.html.
+   ---------------------------------------------------------------------
+   Ce fichier contient TOUS les textes, chiffres et images du site.
+   Il est normalement généré par l'espace administrateur (admin.html) :
+   inutile de le modifier à la main.
    ===================================================================== */
 window.SITE_CONTENT = {
   "meta": {
     "nom": "Chaque Sourire Compte",
-    "slogan": "Jeunes de cœur, acteurs de bonheur.",
+    "slogan": "Agir ensemble, ici et ailleurs.",
     "accroche": "Association solidaire fondée par des jeunes, Chaque Sourire Compte agit dans le Mantois, à Paris et à l'international : maraudes, collectes, éducation, prévention et missions humanitaires.",
     "zone": "Mantois · Paris · Yvelines (78)"
   },
@@ -32,15 +34,64 @@ window.SITE_CONTENT = {
     "snapchat": {
       "pseudo": "cscasso78",
       "lien": "https://www.snapchat.com/add/cscasso78"
-    }
+    },
+    "paypal": "https://www.paypal.com/paypalme/ChaqueSourireCompte",
+    "whatsapp": "https://chat.whatsapp.com/GWmTotTKCaHGXRPcwQzUxV"
   },
   "chiffres": {
-    "membres": 151,
-    "abonnes_instagram": 983,
-    "abonnes_tiktok": 2031,
-    "abonnes_facebook": 634,
     "mis_a_jour_le": "2026-12-15",
-    "url_compteur_auto": ""
+    "url_compteur_auto": "",
+    "compteurs": [
+      {
+        "libelle": "Personnes aidées",
+        "valeur": 13000,
+        "avant": "",
+        "apres": "+",
+        "reseau": ""
+      },
+      {
+        "libelle": "Membres",
+        "valeur": 150,
+        "avant": "",
+        "apres": "",
+        "reseau": ""
+      },
+      {
+        "libelle": "Pôles d'action",
+        "valeur": 6,
+        "avant": "",
+        "apres": "",
+        "reseau": ""
+      },
+      {
+        "libelle": "Abonnés TikTok",
+        "valeur": 2028,
+        "avant": "",
+        "apres": "",
+        "reseau": "tiktok"
+      },
+      {
+        "libelle": "Abonnés Snapchat",
+        "valeur": 1260,
+        "avant": "",
+        "apres": "",
+        "reseau": "snapchat"
+      },
+      {
+        "libelle": "Abonnés Instagram",
+        "valeur": 978,
+        "avant": "",
+        "apres": "",
+        "reseau": "instagram"
+      },
+      {
+        "libelle": "Abonnés Facebook",
+        "valeur": 0,
+        "avant": "",
+        "apres": "",
+        "reseau": "facebook"
+      }
+    ]
   },
   "apropos": {
     "titre": "Une association de jeunes, au service de tous",
@@ -57,15 +108,11 @@ window.SITE_CONTENT = {
       {
         "titre": "Solidarité",
         "texte": "Une entraide locale qui s'étend au-delà des frontières."
-      },
-      {
-        "titre": "Famille",
-        "texte": "Au-delà d'une association, on est une famille. Une grande famille chez qui le plus important est d'aider du mieux qu'on peut !"
       }
     ]
   },
   "histoire": {
-    "intro": "Tout a commencé par une poignée de jeunes qui voulaient agir plutôt que regarder. Le 25 mars 2025, l'association Chaque Sourire Compte voit le jour et en quelques mois, l'association est devenue une très grande famille organisée en six pôles.",
+    "intro": "Tout a commencé par une poignée de jeunes qui voulaient agir plutôt que regarder. En quelques mois, l'association est devenue un collectif de 150 membres organisé en six pôles.",
     "etapes": [
       {
         "date": "25 mars 2025",
@@ -84,18 +131,13 @@ window.SITE_CONTENT = {
       },
       {
         "date": "2026",
-        "titre": "151 membres, 6 pôles",
+        "titre": "150 membres, 6 pôles",
         "texte": "L'association se structure en six pôles d'action et prépare ses premières missions humanitaires."
       },
       {
-        "date": "Février 2027",
-        "titre": "Voyage humanitaire au Maroc",
-        "texte": "Un voyage humanitaire est prévue dans la région d'al Haouz près de Marrakech afin d'aider les personnes touchées par le séisme de 2023."
-      },
-      {
-        "date": "Octobre 2027",
-        "titre": "Voyage humanitaire au Sénégal",
-        "texte": "Un voyage humanitaire au Sénégal est en cours de préparation..."
+        "date": "2027",
+        "titre": "Un local, Créteil et deux missions",
+        "texte": "Ouverture prochaine de notre local, lancement d'actions à Créteil, mission au Maroc en février et au Sénégal en octobre."
       }
     ]
   },
@@ -111,14 +153,14 @@ window.SITE_CONTENT = {
       "texte": "Des maraudes et des distributions régulières auprès des personnes sans-abri."
     },
     {
-      "nom": "Algérie",
-      "statut": "actif",
-      "texte": "Nous avons aidé les orphelins touchés par l'incendie de l'orphelinat en juillet 2026 en leur envoyant des centaines de kilos de vêtements."
-    },
-    {
       "nom": "Créteil",
       "statut": "bientot",
       "texte": "Nos premières actions dans le Val-de-Marne sont en préparation."
+    },
+    {
+      "nom": "Notre local",
+      "statut": "bientot",
+      "texte": "L'ouverture d'un local permettra de stocker les dons, d'accueillir les bénévoles et d'organiser nos actions."
     }
   ],
   "poles": [
@@ -358,13 +400,22 @@ window.SITE_CONTENT = {
         "logo": "",
         "lien": ""
       }
+    ],
+    "villes": [
+      {
+        "nom": "Magnanville",
+        "departement": "Yvelines (78)",
+        "texte": "Commune partenaire qui soutient nos actions.",
+        "logo": "",
+        "lien": ""
+      }
     ]
   },
   "admin": {
-    "mot_de_passe_sha256": "b87289476639665f7c060bd43ec8a94d2ccbd4c1fe748cd1bbe51dc10c2ab003",
+    "mot_de_passe_sha256": "c46e9563ddc5786990b9ba1852a8a5f49d5ba948cbeb3e02aaf25033d179dd49",
     "github": {
-      "proprietaire": "cscasso78",
-      "depot": "sitecscasso",
+      "proprietaire": "",
+      "depot": "",
       "branche": "main",
       "chemin": "content.js"
     }

@@ -17,6 +17,8 @@
     } catch (e) { /* brouillon illisible : on garde la version publiée */ }
   }
 
+  C = window.CSC_MIGRER(C);
+
   /* --- Outils --- */
   const $ = (s) => document.querySelector(s);
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -43,36 +45,29 @@
 
   /* --- Chiffres --- */
   const ch = C.chiffres || {};
-  function afficherChiffres(v) {
-    const lignes = [
-      [v.membres, 'Membres'],
-      [(C.poles || []).length, 'Pôles d\'action'],
-      [v.abonnes_tiktok, 'Abonnés TikTok'],
-      [v.abonnes_instagram, 'Abonnés Instagram'],
-      [v.abonnes_facebook, 'Abonnés Facebook']
-    ].filter(([n]) => Number(n) > 0);
-    $('#chiffres').innerHTML = lignes.map(([n, l]) => `<div class="chiffre"><b data-cible="${Number(n)}">${nombre(n)}</b><span>${l}</span></div>`).join('');
-    if (v.mis_a_jour_le) {
-      const d = new Date(v.mis_a_jour_le);
-      $('#chiffres-note').textContent = isNaN(d) ? '' : `Chiffres des réseaux sociaux au ${d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}`;
-    }
+  const compteurs = ch.compteurs || [];
+  const valeurReseau = (r) => { const x = compteurs.find((c) => c.reseau === r); return x ? Number(x.valeur) || 0 : 0; };
+  const formatChiffre = (c, n) => esc(c.avant || '') + nombre(n) + esc(c.apres || '');
+  function afficherChiffres() {
+    const visibles = compteurs.filter((c) => Number(c.valeur) > 0);
+    $('#chiffres').innerHTML = visibles.map((c, i) =>
+      `<div class="chiffre"><b data-i="${i}" data-cible="${Number(c.valeur)}">${formatChiffre(c, c.valeur)}</b><span>${esc(c.libelle)}</span></div>`).join('');
+    $('#chiffres').querySelectorAll('[data-i]').forEach((b) => { b._c = visibles[+b.dataset.i]; });
+    const d = new Date(ch.mis_a_jour_le);
+    $('#chiffres-note').textContent = ch.mis_a_jour_le && !isNaN(d)
+      ? `Chiffres au ${d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}` : '';
     animerCompteurs();
   }
-  afficherChiffres(ch);
+  afficherChiffres();
 
   // Mise à jour automatique des abonnés, si un service de comptage est configuré dans l'admin
   if (ch.url_compteur_auto) {
     fetch(ch.url_compteur_auto, { cache: 'no-store' })
       .then((r) => r.json())
       .then((d) => {
-        const v = Object.assign({}, ch, {
-          abonnes_instagram: d.instagram ?? ch.abonnes_instagram,
-          abonnes_tiktok: d.tiktok ?? ch.abonnes_tiktok,
-          abonnes_facebook: d.facebook ?? ch.abonnes_facebook,
-          mis_a_jour_le: new Date().toISOString().slice(0, 10)
-        });
-        Object.assign(ch, v);
-        afficherChiffres(v);
+        compteurs.forEach((c) => { if (c.reseau && d[c.reseau] != null) c.valeur = Number(d[c.reseau]); });
+        ch.mis_a_jour_le = new Date().toISOString().slice(0, 10);
+        afficherChiffres();
         afficherReseaux();
       })
       .catch(() => { /* service indisponible : on garde les chiffres saisis */ });
@@ -194,7 +189,7 @@
         <div class="projet-infos"><span>${I.lieu}${esc(p.lieu)}</span><span>${I.calendrier}${esc(p.periode)}</span></div>
         <p>${esc(p.description)}</p>
         ${p.date_depart ? `<div class="decompte" data-date="${esc(p.date_depart)}"><div><b class="j">–</b><small>jours</small></div><div><b class="h">–</b><small>heures</small></div><div><b class="m">–</b><small>minutes</small></div></div>` : ''}
-        <a class="btn btn-bordeaux" href="#soutenir">${I.coeur} Soutenir cette mission</a>
+        <a class="btn btn-bordeaux" ${C.contact?.paypal ? lienExt(C.contact.paypal) : 'href="#soutenir"'}>${I.coeur} Soutenir cette mission</a>
       </div>
     </article>`).join('');
 
@@ -221,12 +216,21 @@
       <h4>${esc(a.nom)}</h4><p>${esc(a.texte)}</p>
     </a>`).join('');
 
+  const villes = P.villes || [];
+  if (!villes.length) $('#bloc-villes').hidden = true;
+  $('#villes').innerHTML = villes.map((v) => `
+    <a class="association" ${lienExt(v.lien)}>
+      ${v.logo ? `<img src="${esc(v.logo)}" alt="">` : ''}
+      <span class="pays">${I.lieu}${esc(v.departement || 'Ville partenaire')}</span>
+      <h4>${esc(v.nom)}</h4>${v.texte ? `<p>${esc(v.texte)}</p>` : ''}
+    </a>`).join('');
+
   /* --- Soutenir --- */
   const k = C.contact || {};
   const mail = (sujet) => `mailto:${esc(k.email)}?subject=${encodeURIComponent(sujet)}`;
   const soutiens = [
-    ['don', 'Faire un don', 'Financez nos maraudes, nos collectes et nos missions humanitaires, en toute sécurité via HelloAsso.', k.helloasso, 'Donner'],
-    ['utilisateurs', 'Adhérer', 'Devenez membre de l\'association et participez à la vie de nos pôles.', k.helloasso, 'Adhérer'],
+    ['don', 'Faire un don', 'Financez nos maraudes, nos collectes et nos missions humanitaires, en toute sécurité via PayPal.', k.paypal || k.helloasso, 'Donner'],
+    ['utilisateurs', 'Adhérer', 'Rejoignez le groupe WhatsApp de l\'association pour devenir membre et suivre nos actions.', k.whatsapp || k.helloasso, 'Rejoindre le groupe'],
     ['main', 'Devenir bénévole', 'Rejoignez nos 150 bénévoles sur le terrain, selon vos disponibilités.', mail('Devenir bénévole'), 'Nous écrire'],
     ['poignee', 'Devenir partenaire', 'Entreprises, enseignes, associations : construisons ensemble des actions utiles.', mail('Proposition de partenariat'), 'Nous contacter']
   ];
@@ -236,6 +240,10 @@
       <h3>${t}</h3><p>${d}</p><span class="lien-fleche">${l} ${I.fleche}</span>
     </a>`).join('');
 
+  const ext = (a, url) => { if (a && url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; } };
+  ext($('#btn-don-accueil'), k.paypal);
+  ext($('#btn-rejoindre-accueil'), k.whatsapp);
+
   /* --- Contact & réseaux --- */
   const lienMail = $('#lien-email');
   lienMail.href = 'mailto:' + (k.email || '');
@@ -243,10 +251,10 @@
 
   function afficherReseaux() {
     const r = [
-      ['instagram', 'Instagram', k.instagram, ch.abonnes_instagram],
-      ['tiktok', 'TikTok', k.tiktok, ch.abonnes_tiktok],
-      ['facebook', 'Facebook', k.facebook, ch.abonnes_facebook],
-      ['snapchat', 'Snapchat', k.snapchat, 0]
+      ['instagram', 'Instagram', k.instagram, valeurReseau('instagram')],
+      ['tiktok', 'TikTok', k.tiktok, valeurReseau('tiktok')],
+      ['facebook', 'Facebook', k.facebook, valeurReseau('facebook')],
+      ['snapchat', 'Snapchat', k.snapchat, valeurReseau('snapchat')]
     ].filter(([, , c]) => c && c.pseudo);
     $('#reseaux').innerHTML = r.map(([ic, nom, c, n]) => `
       <a class="reseau" ${lienExt(c.lien)}>
@@ -254,7 +262,9 @@
         <span><b>${nom}</b><span>${ic === 'facebook' ? '' : '@'}${esc(c.pseudo)}${Number(n) > 0 ? ` · <em>${nombre(n)} abonnés</em>` : ''}</span></span>
       </a>`).join('');
     $('#pied-reseaux').innerHTML = r.map(([, nom, c]) => `<li><a ${lienExt(c.lien)}>${nom}</a></li>`).join('') +
-      `<li><a href="mailto:${esc(k.email)}">E-mail</a></li>`;
+      `<li><a href="mailto:${esc(k.email)}">E-mail</a></li>` +
+      (k.whatsapp ? `<li><a ${lienExt(k.whatsapp)}>Groupe WhatsApp</a></li>` : '') +
+      (k.paypal ? `<li><a ${lienExt(k.paypal)}>Faire un don</a></li>` : '');
   }
   afficherReseaux();
 
@@ -282,7 +292,7 @@
       if (!e.isIntersecting) return;
       o.unobserve(e.target);
       const el = e.target, fin = +el.dataset.cible, t0 = performance.now();
-      const pas = (t) => { const p = Math.min((t - t0) / 1500, 1); el.textContent = nombre(Math.round(fin * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(pas); };
+      const pas = (t) => { const p = Math.min((t - t0) / 1500, 1); const v = Math.round(fin * (1 - Math.pow(1 - p, 3))); el.innerHTML = el._c ? formatChiffre(el._c, v) : nombre(v); if (p < 1) requestAnimationFrame(pas); };
       requestAnimationFrame(pas);
     }), { threshold: 0.6 });
     document.querySelectorAll('[data-cible]').forEach((el) => o.observe(el));
