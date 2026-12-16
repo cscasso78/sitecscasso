@@ -1,6 +1,6 @@
 /* =====================================================================
    CONTENU DU SITE — Chaque Sourire Compte
-   Généré par l'espace administrateur le 16/12/2026 23:17:44.
+   Généré par l'espace administrateur le 16/12/2026 23:21:20.
    Ne pas modifier à la main : utilisez admin.html.
    ===================================================================== */
 window.SITE_CONTENT = {
@@ -133,7 +133,7 @@ window.SITE_CONTENT = {
       },
       {
         "date": "2026",
-        "titre": "150 membres, 6 pôles",
+        "titre": "151 membres, 6 pôles",
         "texte": "L'association se structure en six pôles d'action et prépare ses premières missions humanitaires."
       },
       {
