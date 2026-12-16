@@ -1,14 +1,12 @@
 /* =====================================================================
    CONTENU DU SITE — Chaque Sourire Compte
-   ---------------------------------------------------------------------
-   Ce fichier contient TOUS les textes, chiffres et images du site.
-   Il est normalement généré par l'espace administrateur (admin.html) :
-   inutile de le modifier à la main.
+   Généré par l'espace administrateur le 16/12/2026 23:17:44.
+   Ne pas modifier à la main : utilisez admin.html.
    ===================================================================== */
 window.SITE_CONTENT = {
   "meta": {
     "nom": "Chaque Sourire Compte",
-    "slogan": "Agir ensemble, ici et ailleurs.",
+    "slogan": "Jeunes de cœur, acteurs de bonheur au service de l'humanitaire.",
     "accroche": "Association solidaire fondée par des jeunes, Chaque Sourire Compte agit dans le Mantois, à Paris et à l'international : maraudes, collectes, éducation, prévention et missions humanitaires.",
     "zone": "Mantois · Paris · Yvelines (78)"
   },
@@ -39,19 +37,19 @@ window.SITE_CONTENT = {
     "whatsapp": "https://chat.whatsapp.com/GWmTotTKCaHGXRPcwQzUxV"
   },
   "chiffres": {
-    "mis_a_jour_le": "2026-12-15",
+    "mis_a_jour_le": "2026-12-16",
     "url_compteur_auto": "",
     "compteurs": [
       {
         "libelle": "Personnes aidées",
         "valeur": 13000,
-        "avant": "",
-        "apres": "+",
+        "avant": "+ ",
+        "apres": "",
         "reseau": ""
       },
       {
         "libelle": "Membres",
-        "valeur": 150,
+        "valeur": 151,
         "avant": "",
         "apres": "",
         "reseau": ""
@@ -65,7 +63,7 @@ window.SITE_CONTENT = {
       },
       {
         "libelle": "Abonnés TikTok",
-        "valeur": 2028,
+        "valeur": 2031,
         "avant": "",
         "apres": "",
         "reseau": "tiktok"
@@ -79,14 +77,14 @@ window.SITE_CONTENT = {
       },
       {
         "libelle": "Abonnés Instagram",
-        "valeur": 978,
+        "valeur": 986,
         "avant": "",
         "apres": "",
         "reseau": "instagram"
       },
       {
         "libelle": "Abonnés Facebook",
-        "valeur": 0,
+        "valeur": 633,
         "avant": "",
         "apres": "",
         "reseau": "facebook"
@@ -108,11 +106,15 @@ window.SITE_CONTENT = {
       {
         "titre": "Solidarité",
         "texte": "Une entraide locale qui s'étend au-delà des frontières."
+      },
+      {
+        "titre": "Famille",
+        "texte": "Au-delà d'une association, on est une famille, une grande famille chez qui le plus important est d'aider du mieux qu'on peut !"
       }
     ]
   },
   "histoire": {
-    "intro": "Tout a commencé par une poignée de jeunes qui voulaient agir plutôt que regarder. En quelques mois, l'association est devenue un collectif de 150 membres organisé en six pôles.",
+    "intro": "Tout a commencé par une poignée de jeunes qui voulaient agir plutôt que regarder. Le 25 mars 2025, l'association Chaque Sourire Compte voit le jour et en quelques mois, l'association est devenue un grand collectif organisé en six pôles.",
     "etapes": [
       {
         "date": "25 mars 2025",
@@ -158,9 +160,9 @@ window.SITE_CONTENT = {
       "texte": "Nos premières actions dans le Val-de-Marne sont en préparation."
     },
     {
-      "nom": "Notre local",
-      "statut": "bientot",
-      "texte": "L'ouverture d'un local permettra de stocker les dons, d'accueillir les bénévoles et d'organiser nos actions."
+      "nom": "Algérie",
+      "statut": "actif",
+      "texte": "Nous avons aidé les orphelins touchés par l'incendie d'un orphelinat en juillet 2026 en leur envoyant des centaines de kilos de vêtements."
     }
   ],
   "poles": [
@@ -412,10 +414,10 @@ window.SITE_CONTENT = {
     ]
   },
   "admin": {
-    "mot_de_passe_sha256": "c46e9563ddc5786990b9ba1852a8a5f49d5ba948cbeb3e02aaf25033d179dd49",
+    "mot_de_passe_sha256": "b87289476639665f7c060bd43ec8a94d2ccbd4c1fe748cd1bbe51dc10c2ab003",
     "github": {
-      "proprietaire": "",
-      "depot": "",
+      "proprietaire": "cscasso78",
+      "depot": "sitecscasso",
       "branche": "main",
       "chemin": "content.js"
     }
