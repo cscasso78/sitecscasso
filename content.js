@@ -1,6 +1,6 @@
 /* =====================================================================
    CONTENU DU SITE — Chaque Sourire Compte
-   Généré par l'espace administrateur le 16/12/2026 23:21:20.
+   Généré par l'espace administrateur le 18/12/2026 21:03:59.
    Ne pas modifier à la main : utilisez admin.html.
    ===================================================================== */
 window.SITE_CONTENT = {
@@ -376,6 +376,11 @@ window.SITE_CONTENT = {
       },
       {
         "nom": "Decathlon",
+        "logo": "",
+        "lien": ""
+      },
+      {
+        "nom": "L'excellence (boulangerie)",
         "logo": "",
         "lien": ""
       }
