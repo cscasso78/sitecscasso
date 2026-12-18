@@ -1,6 +1,6 @@
 /* =====================================================================
    CONTENU DU SITE — Chaque Sourire Compte
-   Généré par l'espace administrateur le 18/12/2026 23:21:11.
+   Généré par l'espace administrateur le 18/12/2026 23:53:13.
    Ne pas modifier à la main : utilisez admin.html.
    ===================================================================== */
 window.SITE_CONTENT = {
@@ -106,7 +106,6 @@ window.SITE_CONTENT = {
     ]
   },
   "apropos": {
-    "titre": "Une association de jeunes, au service de tous",
     "texte": "Chaque Sourire Compte rassemble des jeunes bénévoles convaincus qu'un geste, même modeste, peut changer le quotidien de quelqu'un. Nous menons des actions concrètes auprès des personnes en difficulté, dans le Mantois et à Paris, et nous portons des projets humanitaires à l'international.",
     "valeurs": [
       {
@@ -128,7 +127,6 @@ window.SITE_CONTENT = {
     ]
   },
   "histoire": {
-    "intro": "Tout a commencé par une poignée de jeunes qui voulaient agir plutôt que regarder. Le 25 mars 2025, l'association Chaque Sourire Compte voit le jour et en quelques mois, l'association est devenue un grand collectif organisé en six pôles.",
     "etapes": [
       {
         "date": "25 mars 2025",
@@ -447,5 +445,322 @@ window.SITE_CONTENT = {
       "branche": "main",
       "chemin": "content.js"
     }
-  }
+  },
+  "infos": {
+    "texte": "",
+    "elements": [
+      {
+        "libelle": "Nom",
+        "valeur": "Chaque Sourire Compte"
+      },
+      {
+        "libelle": "Statut juridique",
+        "valeur": "Association loi 1901"
+      },
+      {
+        "libelle": "Date de création",
+        "valeur": "18 mars 2025"
+      },
+      {
+        "libelle": "Siège social",
+        "valeur": "23 rue des Brosses, 78200 Magnanville"
+      },
+      {
+        "libelle": "Local",
+        "valeur": "2 rue de la Mare Pasloue, 78200 Magnanville"
+      },
+      {
+        "libelle": "Numéro RNA",
+        "valeur": "W781 010 444"
+      },
+      {
+        "libelle": "Zones d'action",
+        "valeur": "Mantois, Paris, bientôt Créteil"
+      },
+      {
+        "libelle": "Contact",
+        "valeur": "Chaquesourirecompte78@gmail.com"
+      }
+    ]
+  },
+  "bureau": {
+    "membres": [
+      {
+        "nom": "Laouar Ayoub",
+        "role": "Président(e)",
+        "photo": "",
+        "texte": "Président et fondateur de l'association Chaque Sourire Compte."
+      },
+      {
+        "nom": "Rachid Elya",
+        "role": "Vice-présidente",
+        "photo": "",
+        "texte": "Vice-présidente et membre fondatrice de l'association."
+      },
+      {
+        "nom": "Boulmâache Raïd",
+        "role": "Vice-président",
+        "photo": "",
+        "texte": "Vice-président et membre fondateur de l'association."
+      },
+      {
+        "nom": "Jallaf Adame",
+        "role": "Vice-président",
+        "photo": "",
+        "texte": "Vice-président et membre fondateur de l'association."
+      },
+      {
+        "nom": "\"nom\" Habiba",
+        "role": "Trésorière",
+        "photo": "",
+        "texte": "Trésorière et membre fondatrice de l'association."
+      },
+      {
+        "nom": "\"nom\" Nafissa",
+        "role": "Secrétaire",
+        "photo": "",
+        "texte": "Secrétaire et membre fondatrice de l'association."
+      },
+      {
+        "nom": "Laouar Ibtissem",
+        "role": "Vice-secrétaire",
+        "photo": "",
+        "texte": "Vice-secrétaire et membre fondatrice de l'association."
+      }
+    ]
+  },
+  "journal": {
+    "par_page": 6,
+    "items": [
+      {
+        "date": "2026-12-06",
+        "titre": "Exemple : maraude à Paris",
+        "lieu": "Paris",
+        "pole": "maraude",
+        "chiffre": "100 kilos de vêtements distribués...",
+        "texte": "Remplacez cet exemple par votre dernière action : ce qui a été fait, avec qui, et pour combien de personnes.",
+        "image": ""
+      }
+    ]
+  },
+  "finances": {
+    "exercice": "Exercice 2025-2026",
+    "texte": "L'association fonctionne grâce à l'engagement de ses bénévoles, aux dons et au soutien de ses partenaires.",
+    "ressources": [
+      {
+        "libelle": "Dons",
+        "montant": 7400
+      },
+      {
+        "libelle": "Adhésions",
+        "montant": 0
+      },
+      {
+        "libelle": "Subventions des communes",
+        "montant": 15000
+      },
+      {
+        "libelle": "Partenariats et collectes",
+        "montant": 100
+      }
+    ],
+    "depenses": [
+      {
+        "libelle": "Actions solidaires (maraudes, collectes)",
+        "montant": 1500
+      },
+      {
+        "libelle": "Missions humanitaires",
+        "montant": 21000
+      },
+      {
+        "libelle": "Fonctionnement",
+        "montant": 0
+      }
+    ],
+    "chiffres_cles": [],
+    "document": ""
+  },
+  "transparence": {
+    "texte": "Chaque Sourire Compte s'engage à utiliser les dons reçus pour ses actions et à en rendre compte publiquement.",
+    "engagements": [
+      "Publier chaque année notre bilan financier",
+      "Rendre compte de chacune de nos actions",
+      "Affecter les dons aux actions annoncées",
+      "Répondre à toute question sur l'utilisation des fonds"
+    ],
+    "documents": [
+      {
+        "titre": "Statuts de l'association",
+        "description": "",
+        "lien": ""
+      },
+      {
+        "titre": "Procès-verbal de la dernière assemblée générale",
+        "description": "",
+        "lien": ""
+      },
+      {
+        "titre": "Bilan financier",
+        "description": "",
+        "lien": ""
+      }
+    ]
+  },
+  "sections": [
+    {
+      "type": "chiffres",
+      "id": "chiffres",
+      "visible": true,
+      "menu": false,
+      "menu_label": "",
+      "sur_titre": "",
+      "titre": "",
+      "intro": "",
+      "centre": false
+    },
+    {
+      "type": "association",
+      "id": "association",
+      "visible": true,
+      "menu": true,
+      "menu_label": "L'association",
+      "sur_titre": "L'association",
+      "titre": "Une association de jeunes, au service de tous",
+      "intro": "",
+      "centre": false
+    },
+    {
+      "type": "infos",
+      "id": "infos",
+      "visible": false,
+      "menu": false,
+      "menu_label": "Infos",
+      "sur_titre": "L'association en bref",
+      "titre": "Informations clés",
+      "intro": "Les informations officielles de l'association.",
+      "centre": false
+    },
+    {
+      "type": "histoire",
+      "id": "histoire",
+      "visible": true,
+      "menu": true,
+      "menu_label": "Notre histoire",
+      "sur_titre": "Notre histoire",
+      "titre": "De quelques jeunes à 150 bénévoles",
+      "intro": "Tout a commencé par une poignée de jeunes qui voulaient agir plutôt que regarder. Le 25 mars 2025, l'association Chaque Sourire Compte voit le jour et en quelques mois, l'association est devenue un grand collectif organisé en six pôles.",
+      "centre": false
+    },
+    {
+      "type": "poles",
+      "id": "poles",
+      "visible": true,
+      "menu": true,
+      "menu_label": "Nos pôles",
+      "sur_titre": "Nos pôles d'action",
+      "titre": "Six pôles, un même engagement",
+      "intro": "Chaque bénévole rejoint le pôle qui lui correspond. Cliquez sur un pôle pour découvrir ses missions, ses actions et ses photos.",
+      "centre": true
+    },
+    {
+      "type": "actions",
+      "id": "actions",
+      "visible": false,
+      "menu": true,
+      "menu_label": "Nos actions",
+      "sur_titre": "Sur le terrain",
+      "titre": "Nos dernières actions",
+      "intro": "Maraudes, collectes, distributions, missions : retrouvez ici chacune de nos actions.",
+      "centre": false
+    },
+    {
+      "type": "territoires",
+      "id": "territoires",
+      "visible": true,
+      "menu": false,
+      "menu_label": "",
+      "sur_titre": "Où nous agissons",
+      "titre": "Du Mantois à Paris, et bientôt Créteil",
+      "intro": "Nos actions se concentrent dans le Mantois et à Paris. L'ouverture prochaine d'un local et le lancement d'actions à Créteil nous permettront d'aller plus loin.",
+      "centre": false
+    },
+    {
+      "type": "projets",
+      "id": "projets",
+      "visible": true,
+      "menu": true,
+      "menu_label": "Projets",
+      "sur_titre": "Nos projets",
+      "titre": "Missions humanitaires 2027",
+      "intro": "Deux missions sont en préparation. Chaque don, chaque collecte et chaque partage nous rapproche du départ.",
+      "centre": false
+    },
+    {
+      "type": "bureau",
+      "id": "bureau",
+      "visible": false,
+      "menu": false,
+      "menu_label": "Le bureau",
+      "sur_titre": "Notre équipe",
+      "titre": "Le bureau de l'association",
+      "intro": "Les membres élus qui coordonnent l'association au quotidien.",
+      "centre": true
+    },
+    {
+      "type": "finances",
+      "id": "finances",
+      "visible": false,
+      "menu": false,
+      "menu_label": "Bilan financier",
+      "sur_titre": "Bilan financier",
+      "titre": "Comment nous utilisons vos dons",
+      "intro": "Chaque euro reçu sert nos actions. Voici le détail de nos ressources et de nos dépenses.",
+      "centre": false
+    },
+    {
+      "type": "transparence",
+      "id": "transparence",
+      "visible": false,
+      "menu": false,
+      "menu_label": "Transparence",
+      "sur_titre": "Transparence",
+      "titre": "Nos engagements",
+      "intro": "Parce que la confiance de nos donateurs et partenaires est essentielle, nous rendons compte de ce que nous faisons.",
+      "centre": false
+    },
+    {
+      "type": "partenaires",
+      "id": "partenaires",
+      "visible": true,
+      "menu": true,
+      "menu_label": "Partenaires",
+      "sur_titre": "Ils nous accompagnent",
+      "titre": "Nos partenaires",
+      "intro": "Enseignes, associations et villes, en France comme à l'étranger : merci à ceux qui rendent nos actions possibles.",
+      "centre": true
+    },
+    {
+      "type": "soutenir",
+      "id": "soutenir",
+      "visible": true,
+      "menu": true,
+      "menu_label": "Nous soutenir",
+      "sur_titre": "Nous soutenir",
+      "titre": "Agir à nos côtés",
+      "intro": "Un don, une adhésion, quelques heures de bénévolat ou un partenariat : chaque contribution compte.",
+      "centre": false
+    },
+    {
+      "type": "contact",
+      "id": "contact",
+      "visible": true,
+      "menu": true,
+      "menu_label": "Contact",
+      "sur_titre": "Contact",
+      "titre": "Restons en lien",
+      "intro": "Une question, une envie de rejoindre l'aventure ou un projet de partenariat ? Écrivez-nous ou suivez nos actions sur les réseaux.",
+      "centre": false
+    }
+  ]
 };
