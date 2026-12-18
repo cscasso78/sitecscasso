@@ -1,6 +1,6 @@
 /* =====================================================================
    CONTENU DU SITE — Chaque Sourire Compte
-   Généré par l'espace administrateur le 18/12/2026 21:03:59.
+   Généré par l'espace administrateur le 18/12/2026 21:18:02.
    Ne pas modifier à la main : utilisez admin.html.
    ===================================================================== */
 window.SITE_CONTENT = {
@@ -337,7 +337,7 @@ window.SITE_CONTENT = {
       "periode": "Février 2027",
       "date_depart": "2027-02-01",
       "statut": "En préparation",
-      "description": "Direction la région d'Al Haouz, au pied du Haut Atlas, toujours marquée par le séisme de septembre 2023. Avec notre partenaire La Maison Bleue, nos bénévoles iront à la rencontre des familles et des villages pour apporter une aide concrète.",
+      "description": "Direction la région d'Al Haouz, au pied du Haut Atlas, toujours marquée par le séisme de septembre 2023. Avec notre partenaire La Maison Bleue, nos bénévoles iront à la rencontre des familles et des villages pour apporter leur aide. Cette aide sera concrétisée par la rénovation d'une école, des dons de forunitures scolaires, la plantation d'arbres fruitiers, la création de puits..",
       "image": {
         "src": "",
         "legende": ""
@@ -350,7 +350,7 @@ window.SITE_CONTENT = {
       "periode": "Octobre 2027",
       "date_depart": "2027-10-01",
       "statut": "En préparation",
-      "description": "Notre deuxième mission humanitaire de 2027. Le programme se construit actuellement avec l'équipe : actions sur place, collecte de matériel et préparation logistique.",
+      "description": "Notre deuxième mission humanitaire de 2027. Le programme se construit actuellement avec le bureau de l'association : actions sur place, collecte de matériel et préparation logistique.",
       "image": {
         "src": "",
         "legende": ""
@@ -361,13 +361,13 @@ window.SITE_CONTENT = {
     "enseignes": [
       {
         "nom": "Auchan",
-        "logo": "",
-        "lien": ""
+        "logo": "https://tse2.mm.bing.net/th/id/OIP.roysPX2PPDwRRwJjl5iysQHaFP?r=0&pid=Api&h=220&P=0",
+        "lien": "https://mantes.aushopping.com/magasins/auchan-mantes"
       },
       {
         "nom": "Hmarket",
-        "logo": "",
-        "lien": ""
+        "logo": "https://tse3.mm.bing.net/th/id/OIP.Gt_MPCARdoVOYtkwsFz13wAAAA?r=0&pid=Api&h=220&P=0",
+        "lien": "https://hmarket.fr/"
       },
       {
         "nom": "Stokomani",
