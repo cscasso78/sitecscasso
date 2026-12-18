@@ -1,6 +1,6 @@
 /* =====================================================================
    CONTENU DU SITE — Chaque Sourire Compte
-   Généré par l'espace administrateur le 18/12/2026 21:18:02.
+   Généré par l'espace administrateur le 18/12/2026 23:21:11.
    Ne pas modifier à la main : utilisez admin.html.
    ===================================================================== */
 window.SITE_CONTENT = {
@@ -43,13 +43,20 @@ window.SITE_CONTENT = {
       {
         "libelle": "Personnes aidées",
         "valeur": 13000,
-        "avant": "+ ",
+        "avant": "",
+        "apres": "",
+        "reseau": ""
+      },
+      {
+        "libelle": "Actions réalisées",
+        "valeur": 100,
+        "avant": "+",
         "apres": "",
         "reseau": ""
       },
       {
         "libelle": "Membres",
-        "valeur": 151,
+        "valeur": 158,
         "avant": "",
         "apres": "",
         "reseau": ""
@@ -62,8 +69,15 @@ window.SITE_CONTENT = {
         "reseau": ""
       },
       {
+        "libelle": "Partenaires",
+        "valeur": 8,
+        "avant": "",
+        "apres": "",
+        "reseau": ""
+      },
+      {
         "libelle": "Abonnés TikTok",
-        "valeur": 2031,
+        "valeur": 2042,
         "avant": "",
         "apres": "",
         "reseau": "tiktok"
@@ -77,14 +91,14 @@ window.SITE_CONTENT = {
       },
       {
         "libelle": "Abonnés Instagram",
-        "valeur": 986,
+        "valeur": 993,
         "avant": "",
         "apres": "",
         "reseau": "instagram"
       },
       {
         "libelle": "Abonnés Facebook",
-        "valeur": 633,
+        "valeur": 639,
         "avant": "",
         "apres": "",
         "reseau": "facebook"
@@ -370,19 +384,19 @@ window.SITE_CONTENT = {
         "lien": "https://hmarket.fr/"
       },
       {
-        "nom": "Stokomani",
-        "logo": "",
-        "lien": ""
-      },
-      {
         "nom": "Decathlon",
-        "logo": "",
-        "lien": ""
+        "logo": "https://tse3.mm.bing.net/th/id/OIP.gy8q_j6NyqHo0TDZ3_jSvgHaEK?r=0&pid=Api&h=220&P=0",
+        "lien": "https://www.decathlon.fr/store-view/magasin-de-sports-mantes-la-jolie-buchelay-0070012500125"
       },
       {
-        "nom": "L'excellence (boulangerie)",
+        "nom": "Stokomani",
+        "logo": "https://tse4.mm.bing.net/th/id/OIP.T30x7q60p03Dlir7JW1UwwHaC0?r=0&pid=Api&h=220&P=0",
+        "lien": "https://www.stokomani.fr/pages/boutique-stokomani-buchelay-78200"
+      },
+      {
+        "nom": "L'excellence",
         "logo": "",
-        "lien": ""
+        "lien": "https://www.facebook.com/B.Lexcellence78/"
       }
     ],
     "associations": [
@@ -391,28 +405,35 @@ window.SITE_CONTENT = {
         "pays": "Maroc",
         "texte": "Association partenaire au Maroc, à nos côtés pour la mission dans la région d'Al Haouz.",
         "logo": "",
-        "lien": ""
+        "lien": "https://lamaisonbleuemarrakech.com/en/home/"
       },
       {
         "nom": "Graines d'Orateurs",
         "pays": "France",
         "texte": "Association partenaire en France.",
         "logo": "",
-        "lien": ""
+        "lien": "https://www.grainedorateur93.fr/"
       },
       {
         "nom": "El Baraka",
         "pays": "Algérie",
         "texte": "Partenaire de notre action auprès des orphelinats en Algérie, après les incendies de l'été 2026.",
         "logo": "",
-        "lien": ""
+        "lien": "https://www.associationalbaraka.com/public/ACCUEIL"
       }
     ],
     "villes": [
       {
         "nom": "Magnanville",
         "departement": "Yvelines (78)",
-        "texte": "Commune partenaire qui soutient nos actions.",
+        "texte": "Commune partenaire et fondatrice qui soutient grandement nos actions.",
+        "logo": "",
+        "lien": "https://www.magnanville.fr/"
+      },
+      {
+        "nom": "Mantes-La-Jolie",
+        "departement": "Yvelines (78)",
+        "texte": "Commune partenaire qui nous est d'une grande aide qui soutient nos actions.",
         "logo": "",
         "lien": ""
       }
