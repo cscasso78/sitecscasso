@@ -136,3 +136,4 @@ code{background:var(--creme);padding:1px 6px;border-radius:3px;font-size:.85em}
   .barre,.contenu{padding-left:18px;padding-right:18px}
   .grille-2{grid-template-columns:1fr}
 }
+.bloc-partie{border-left:3px solid var(--or);background:#FFFDF8}

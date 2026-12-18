@@ -96,9 +96,12 @@
         ] }
       ] },
 
+    { id: 'organisation', titre: 'Organisation des parties', icone: 'social', special: rubriqueOrganisation,
+      aide: 'Choisissez l\'ordre des parties de la page d\'accueil, masquez-en, ajoutez-en ou retirez-en. Le haut de page (logo, grand titre) reste toujours en premier.' },
     { id: 'chiffres', titre: 'Chiffres & abonnés', icone: 'utilisateurs',
       aide: 'Les chiffres du bandeau sous l\'accueil. Vous pouvez en ajouter, en supprimer et changer leur ordre avec les flèches. Un chiffre à 0 n\'est pas affiché.',
       blocs: [
+        { partie: 'chiffres' },
         { titre: 'Les chiffres affichés', champs: [
           { c: 'chiffres.compteurs', t: 'liste', element: 'Chiffre', titreElement: 'libelle', sousTitre: 'valeur',
             nouveau: { libelle: '', valeur: 0, avant: '', apres: '', reseau: '' },
@@ -122,8 +125,8 @@
     { id: 'association', titre: 'L\'association', icone: 'coeur',
       aide: 'La présentation de l\'association et ses valeurs.',
       blocs: [
+        { partie: 'association' },
         { titre: 'Présentation', champs: [
-          { c: 'apropos.titre', l: 'Titre' },
           { c: 'apropos.texte', l: 'Texte de présentation', t: 'textarea', aide: 'Laissez une ligne vide pour commencer un nouveau paragraphe.' }
         ] },
         { titre: 'Valeurs', champs: [
@@ -133,10 +136,31 @@
         ] }
       ] },
 
+    { id: 'infos', titre: 'Infos & bureau', icone: 'maison',
+      aide: 'Les informations officielles (siège social, local, numéro RNA…) et la présentation des membres du bureau.',
+      blocs: [
+        { partie: 'infos' },
+        { titre: 'Informations clés', aide: 'Chaque ligne s\'affiche comme une petite carte : un intitulé et sa valeur.', champs: [
+          { c: 'infos.texte', l: 'Texte d\'introduction (facultatif)', t: 'textarea', court: true },
+          { c: 'infos.elements', t: 'liste', element: 'Information', titreElement: 'libelle', sousTitre: 'valeur', nouveau: { libelle: '', valeur: '' }, champs: [
+            { c: 'libelle', l: 'Intitulé', aide: 'Ex. : Siège social, Local, Numéro RNA, SIRET, Date de création…' },
+            { c: 'valeur', l: 'Valeur', t: 'textarea', court: true }
+          ] }
+        ] },
+        { partie: 'bureau' },
+        { titre: 'Membres du bureau', champs: [
+          { c: 'bureau.membres', t: 'liste', element: 'Membre', titreElement: 'nom', sousTitre: 'role', nouveau: { nom: '', role: '', photo: '', texte: '' }, champs: [
+            { c: 'role', l: 'Rôle', aide: 'Ex. : Président(e), Trésorier(ère), Responsable du pôle Maraude…' },
+            { c: 'nom', l: 'Prénom et nom' },
+            { c: 'photo', l: 'Photo (facultatif)', t: 'image', max: 600 },
+            { c: 'texte', l: 'Petite présentation (facultatif)', t: 'textarea', court: true }
+          ] }
+        ] }
+      ] },
     { id: 'histoire', titre: 'Notre histoire', icone: 'livre',
       aide: 'La frise chronologique de l\'association, de la création à aujourd\'hui.',
       blocs: [
-        { titre: 'Introduction', champs: [{ c: 'histoire.intro', l: 'Texte d\'introduction', t: 'textarea', court: true }] },
+        { partie: 'histoire' },
         { titre: 'Les grandes étapes', aide: 'Elles s\'affichent dans l\'ordre de la liste. Utilisez les flèches pour réordonner.', champs: [
           { c: 'histoire.etapes', t: 'liste', element: 'Étape', titreElement: 'titre', sousTitre: 'date', nouveau: { date: '', titre: '', texte: '' }, champs: [
             { c: 'date', l: 'Date', aide: 'Ex. : 25 mars 2025, Été 2026, 2027…' }, { c: 'titre', l: 'Titre' }, { c: 'texte', l: 'Texte', t: 'textarea', court: true }
@@ -147,6 +171,7 @@
     { id: 'poles', titre: 'Les pôles', icone: 'social',
       aide: 'Chaque pôle a une carte sur la page d\'accueil et une page détaillée qui s\'ouvre au clic (texte, actions et photos).',
       blocs: [
+        { partie: 'poles' },
         { champs: [
           { c: 'poles', t: 'liste', element: 'Pôle', titreElement: 'nom',
             nouveau: () => ({ id: '', icone: 'coeur', nom: 'Nouveau pôle', resume: '', description: '', actions: [], images: [] }),
@@ -164,9 +189,32 @@
         ] }
       ] },
 
+    { id: 'journal', titre: 'Actions réalisées', icone: 'calendrier',
+      aide: 'Le journal de vos actions. Ajoutez une action après chaque maraude, collecte ou mission : la plus récente s\'affiche en premier sur le site.',
+      blocs: [
+        { partie: 'actions' },
+        { titre: 'Les actions', champs: [
+          { c: 'journal.items', t: 'liste', element: 'Action', titreElement: 'titre', sousTitre: 'date', ajoutEnHaut: true,
+            nouveau: () => ({ date: new Date().toISOString().slice(0, 10), titre: '', lieu: '', pole: '', chiffre: '', texte: '', image: '' }),
+            champs: [
+              { c: 'titre', l: 'Titre de l\'action', aide: 'Ex. : Maraude de Noël à Paris' },
+              { c: 'date', l: 'Date', t: 'date' },
+              { c: 'lieu', l: 'Lieu' },
+              { c: 'pole', l: 'Pôle concerné', t: 'select', aide: 'L\'action apparaîtra aussi dans la page de ce pôle.',
+                options: () => [['', '— Aucun —'], ...(d.poles || []).map((p) => [p.id, p.nom])] },
+              { c: 'chiffre', l: 'Chiffre marquant (facultatif)', aide: 'Ex. : 120 repas distribués' },
+              { c: 'texte', l: 'Description', t: 'textarea', court: true },
+              { c: 'image', l: 'Photo', t: 'image' }
+            ] }
+        ] },
+        { titre: 'Réglage', champs: [
+          { c: 'journal.par_page', l: 'Nombre d\'actions affichées avant le bouton « Voir plus »', t: 'number' }
+        ] }
+      ] },
     { id: 'territoires', titre: 'Où nous agissons', icone: 'lieu',
       aide: 'Les villes et lieux d\'action. « Bientôt » permet d\'annoncer un projet (Créteil, le local…).',
       blocs: [
+        { partie: 'territoires' },
         { champs: [
           { c: 'territoires', t: 'liste', element: 'Lieu', titreElement: 'nom', nouveau: { nom: '', statut: 'actif', texte: '' }, champs: [
             { c: 'nom', l: 'Nom du lieu' },
@@ -179,6 +227,7 @@
     { id: 'projets', titre: 'Projets & missions', icone: 'humanitaire',
       aide: 'Les missions humanitaires et grands projets. Le compte à rebours se règle avec la date de départ.',
       blocs: [
+        { partie: 'projets' },
         { champs: [
           { c: 'projets', t: 'liste', element: 'Projet', titreElement: 'titre', sousTitre: 'periode',
             nouveau: { titre: 'Nouveau projet', pays: '', lieu: '', periode: '', date_depart: '', statut: 'En préparation', description: '', image: { src: '', legende: '' } },
@@ -195,9 +244,51 @@
         ] }
       ] },
 
+    { id: 'finances', titre: 'Bilan financier', icone: 'livre',
+      aide: 'Les ressources et dépenses de l\'association. Les barres et les pourcentages sont calculés automatiquement.',
+      blocs: [
+        { partie: 'finances' },
+        { titre: 'Présentation', champs: [
+          { c: 'finances.exercice', l: 'Exercice', aide: 'Ex. : Exercice 2025-2026' },
+          { c: 'finances.texte', l: 'Texte d\'explication', t: 'textarea', court: true },
+          { c: 'finances.document', l: 'Lien vers le bilan complet (PDF, facultatif)', t: 'url', aide: 'Astuce : déposez le PDF sur GitHub à côté de index.html (ex. : bilan-2026.pdf), puis écrivez simplement bilan-2026.pdf ici.' }
+        ] },
+        { titre: 'Ressources (argent reçu)', champs: [
+          { c: 'finances.ressources', t: 'liste', element: 'Ressource', titreElement: 'libelle', sousTitre: 'montant', nouveau: { libelle: '', montant: 0 }, champs: [
+            { c: 'libelle', l: 'Intitulé', aide: 'Ex. : Dons, Adhésions, Subventions…' }, { c: 'montant', l: 'Montant (€)', t: 'number' }
+          ] }
+        ] },
+        { titre: 'Dépenses (argent utilisé)', champs: [
+          { c: 'finances.depenses', t: 'liste', element: 'Dépense', titreElement: 'libelle', sousTitre: 'montant', nouveau: { libelle: '', montant: 0 }, champs: [
+            { c: 'libelle', l: 'Intitulé', aide: 'Ex. : Maraudes, Missions humanitaires, Fonctionnement…' }, { c: 'montant', l: 'Montant (€)', t: 'number' }
+          ] }
+        ] },
+        { titre: 'Chiffres clés (facultatif)', aide: 'De grands chiffres mis en avant au-dessus du bilan. Ex. : « 85 % » — « des dépenses consacrées aux actions ».', champs: [
+          { c: 'finances.chiffres_cles', t: 'liste', element: 'Chiffre clé', titreElement: 'valeur', sousTitre: 'libelle', nouveau: { valeur: '', libelle: '' }, champs: [
+            { c: 'valeur', l: 'Chiffre', aide: 'Ex. : 85 %' }, { c: 'libelle', l: 'Explication' }
+          ] }
+        ] }
+      ] },
+
+    { id: 'transparence', titre: 'Transparence', icone: 'prevention',
+      aide: 'Vos engagements et vos documents officiels (statuts, procès-verbaux, rapports…).',
+      blocs: [
+        { partie: 'transparence' },
+        { titre: 'Texte et engagements', champs: [
+          { c: 'transparence.texte', l: 'Texte', t: 'textarea', court: true },
+          { c: 'transparence.engagements', l: 'Engagements', t: 'textes', ajout: 'Ajouter un engagement' }
+        ] },
+        { titre: 'Documents', aide: 'Sans lien, le document est indiqué « disponible sur demande par e-mail ».', champs: [
+          { c: 'transparence.documents', t: 'liste', element: 'Document', titreElement: 'titre', nouveau: { titre: '', description: '', lien: '' }, champs: [
+            { c: 'titre', l: 'Titre du document' }, { c: 'description', l: 'Description (facultatif)' },
+            { c: 'lien', l: 'Lien (facultatif)', t: 'url', aide: 'Déposez le PDF sur GitHub à côté de index.html, puis écrivez son nom ici (ex. : statuts.pdf).' }
+          ] }
+        ] }
+      ] },
     { id: 'partenaires', titre: 'Partenaires', icone: 'poignee',
       aide: 'Les enseignes, associations et villes partenaires. Sans logo, le nom s\'affiche en toutes lettres.',
       blocs: [
+        { partie: 'partenaires' },
         { titre: 'Enseignes partenaires', champs: [
           { c: 'partenaires.enseignes', t: 'liste', element: 'Enseigne', titreElement: 'nom', nouveau: { nom: '', logo: '', lien: '' }, champs: [
             { c: 'nom', l: 'Nom' }, { ...image('logo', 'Logo (facultatif)'), logo: true }, { c: 'lien', l: 'Site internet (facultatif)', t: 'url' }
@@ -221,6 +312,8 @@
     { id: 'contact', titre: 'Contact & réseaux', icone: 'mail',
       aide: 'Adresse e-mail, lien de don et réseaux sociaux.',
       blocs: [
+        { partie: 'soutenir' },
+        { partie: 'contact' },
         { titre: 'Contact', champs: [
           { c: 'contact.email', l: 'E-mail de l\'association', t: 'email' },
           { c: 'contact.paypal', l: 'Lien PayPal (boutons « Faire un don »)', t: 'url' },
@@ -244,6 +337,17 @@
   const ouverts = new WeakSet(); // éléments de liste dépliés
 
   function champ(f, obj) {
+    if (f.t === 'case') {
+      const v0 = lire(obj, f.c);
+      const coche = f.defautVrai ? v0 !== false : !!v0;
+      return el('div', { class: 'champ' }, el('label', { class: 'case' },
+        el('input', { type: 'checkbox', checked: coche, onchange: (e) => { ecrire(obj, f.c, e.target.checked); changement(); if (f.apres) f.apres(); } }),
+        el('span', {}, f.l)), f.aide ? el('span', { class: 'aide' }, f.aide) : null);
+    }
+    if (f.t === 'note') {
+      return el('div', { class: 'champ' }, el('div', { class: 'encadre' }, f.texte || '',
+        f.aller ? el('div', { style: 'margin-top:10px' }, el('button', { type: 'button', class: 'btn btn-contour btn-petit', onclick: () => ouvrir(f.aller) }, 'Modifier le contenu de cette partie →')) : null));
+    }
     const w = el('div', { class: 'champ' });
     const id = 'c' + Math.random().toString(36).slice(2, 9);
     if (f.l) w.append(el(f.t === 'liste' || f.t === 'textes' || f.t === 'image' ? 'div' : 'label', { class: 'label', for: id }, f.l));
@@ -257,7 +361,7 @@
       }
       case 'select': {
         const s = el('select', { id, onchange: (e) => { ecrire(obj, f.c, e.target.value); changement(); } },
-          f.options.map(([val, txt]) => el('option', { value: val, selected: val === v }, txt)));
+          (typeof f.options === 'function' ? f.options() : f.options).map(([val, txt]) => el('option', { value: val, selected: val === (v ?? '') }, txt)));
         w.append(s);
         break;
       }
@@ -297,6 +401,7 @@
     const arr = lire(obj, f.c);
     const box = el('div', { class: f.sous ? 'sous-liste' : '' });
     const titreDe = (it, i) => {
+      if (f.titreDe) return f.titreDe(it, i);
       const t = (it[f.titreElement] || '').trim();
       const st = f.sousTitre && it[f.sousTitre] ? ' — ' + it[f.sousTitre] : '';
       return (t || `${f.element} ${i + 1}`) + st;
@@ -314,19 +419,21 @@
           bouton('↑', 'Monter', () => { [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; changement(); dessiner(); }, { disabled: i === 0 }),
           bouton('↓', 'Descendre', () => { [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; changement(); dessiner(); }, { disabled: i === arr.length - 1 }),
           bouton(I.fermer, 'Supprimer', () => {
-            if (confirm(`Supprimer « ${titreDe(it, i)} » ?`)) { arr.splice(i, 1); changement(); dessiner(); }
+            if (confirm(f.confirmSuppr ? f.confirmSuppr(it) : `Supprimer « ${titreDe(it, i)} » ?`)) { arr.splice(i, 1); changement(); dessiner(); }
           }, { suppr: true })
         );
         const corps = el('div', { class: 'element-corps', oninput: () => { titre.textContent = titreDe(it, i); } });
-        corps.append(...f.champs.map((sf) => champ(sf, it)));
+        corps.append(...(typeof f.champs === 'function' ? f.champs(it) : f.champs).map((sf) => champ(sf, it)));
         elem.append(tete, corps);
         liste.append(elem);
       });
-      const ajouter = el('button', { type: 'button', class: 'btn btn-contour btn-petit ajouter', onclick: () => {
-        const n = typeof f.nouveau === 'function' ? f.nouveau() : clone(f.nouveau || {});
-        arr.push(n); ouverts.add(n); changement(); dessiner();
-      } }, `+ Ajouter : ${f.element.toLowerCase()}`);
-      box.replaceChildren(liste, ajouter);
+      const ajouter = f.ajouteur
+        ? f.ajouteur(arr, (n) => { ouverts.add(n); changement(); dessiner(); })
+        : el('button', { type: 'button', class: 'btn btn-contour btn-petit ajouter', onclick: () => {
+          const n = typeof f.nouveau === 'function' ? f.nouveau() : clone(f.nouveau || {});
+          f.ajoutEnHaut ? arr.unshift(n) : arr.push(n); ouverts.add(n); changement(); dessiner();
+        } }, `+ Ajouter : ${f.element.toLowerCase()}`);
+      box.replaceChildren(...(f.ajoutEnHaut && !f.ajouteur ? [ajouter, liste] : [liste, ajouter]));
     };
     dessiner();
     return box;
@@ -346,7 +453,7 @@
     const fichier = el('input', { type: 'file', accept: 'image/*', hidden: true, onchange: async (e) => {
       const file = e.target.files[0]; if (!file) return;
       try {
-        const url = await reduireImage(file, f.logo ? 500 : 1400, f.logo);
+        const url = await reduireImage(file, f.max || (f.logo ? 500 : 1400), f.logo);
         ecrire(obj, f.c, url); changement(); majVue();
         toast('Photo ajoutée. Pensez à publier pour la mettre en ligne.', 'ok');
       } catch (err) { toast('Impossible de lire cette image.', 'erreur'); }
@@ -385,6 +492,81 @@
     });
   }
 
+  /* ---------------- Parties de la page ---------------- */
+  const ONGLET_DE = { chiffres: 'chiffres', association: 'association', infos: 'infos', bureau: 'infos', histoire: 'histoire', poles: 'poles',
+    actions: 'journal', territoires: 'territoires', projets: 'projets', finances: 'finances', transparence: 'transparence',
+    partenaires: 'partenaires', soutenir: 'contact', contact: 'contact' };
+  const nomPartie = (s) => s.type === 'libre' ? (s.titre || 'Partie libre') : (window.CSC_PARTIES[s.type] || {}).nom || s.type;
+
+  function blocPartie(type) {
+    d.sections = d.sections || [];
+    const s = d.sections.find((x) => x.type === type);
+    const nom = (window.CSC_PARTIES[type] || {}).nom || type;
+    const bloc = el('div', { class: 'bloc bloc-partie' }, el('h3', {}, 'Partie « ' + nom + ' »'));
+    if (!s) {
+      bloc.append(el('span', { class: 'aide' }, 'Cette partie a été retirée du site. Son contenu est conservé.'),
+        el('button', { class: 'btn btn-vert btn-petit', onclick: () => {
+          d.sections.push(window.CSC_NOUVELLE_PARTIE(type, true)); changement(); ouvrir(rubriqueActive);
+          toast('Partie remise sur le site (en bas de page). Changez sa place dans « Organisation des parties ».', 'ok');
+        } }, 'Remettre cette partie sur le site'));
+      return bloc;
+    }
+    bloc.append(champ({ c: 'visible', t: 'case', defautVrai: true, l: 'Partie publiée (visible par le public)', aide: 'Décochez pour préparer la partie sans la montrer. Elle reste visible dans « Aperçu du site ».' }, s));
+    if (type !== 'chiffres') {
+      const g = el('div', { class: 'grille-2' });
+      g.append(champ({ c: 'sur_titre', l: 'Petit titre (au-dessus)' }, s), champ({ c: 'titre', l: 'Titre' }, s));
+      bloc.append(g, champ({ c: 'intro', l: 'Texte d\'introduction (facultatif)', t: 'textarea', court: true }, s));
+    }
+    bloc.append(el('span', { class: 'aide', style: 'margin-top:8px' }, 'Pour changer sa place dans la page ou son lien dans le menu : onglet « Organisation des parties ».'));
+    return bloc;
+  }
+
+  function rubriqueOrganisation(c) {
+    d.sections = d.sections || [];
+    const f = {
+      c: 'sections', t: 'liste', element: 'Partie',
+      titreDe: (s) => nomPartie(s) + (s.visible === false ? '  ·  masquée' : ''),
+      confirmSuppr: (s) => s.type === 'libre'
+        ? `Supprimer définitivement la partie « ${nomPartie(s)} » et son contenu ?`
+        : `Retirer « ${nomPartie(s)} » du site ?\n\nSon contenu n'est PAS effacé : vous pourrez la remettre avec « Ajouter une partie ». Pour simplement la cacher, décochez plutôt « Partie publiée ».`,
+      champs: (s) => {
+        const base = [{ c: 'visible', t: 'case', defautVrai: true, l: 'Partie publiée (visible par le public)', apres: () => ouvrir('organisation') }];
+        if (s.type !== 'chiffres') base.push(
+          { c: 'menu', t: 'case', l: 'Afficher un lien vers cette partie dans le menu du haut' },
+          { c: 'menu_label', l: 'Texte du lien dans le menu', aide: 'Court, ex. : Nos actions' });
+        if (s.type === 'libre') return base.concat([
+          { c: 'sur_titre', l: 'Petit titre (au-dessus)' }, { c: 'titre', l: 'Titre' },
+          { c: 'intro', l: 'Phrase d\'introduction (facultatif)', t: 'textarea', court: true },
+          { c: 'texte', l: 'Texte', t: 'textarea', aide: 'Laissez une ligne vide pour commencer un nouveau paragraphe.' },
+          { c: 'image', l: 'Photo (facultatif)', t: 'image' },
+          { c: 'bouton_texte', l: 'Texte du bouton (facultatif)', aide: 'Ex. : Participer, En savoir plus…' },
+          { c: 'bouton_lien', l: 'Lien du bouton', aide: 'Une adresse internet, ou #contact pour renvoyer vers une partie de la page.' },
+          { c: 'fond', l: 'Couleur de fond', t: 'select', options: [['clair', 'Clair'], ['creme', 'Crème'], ['vert', 'Vert foncé'], ['bordeaux', 'Bordeaux']] },
+          { c: 'centre', t: 'case', l: 'Centrer le titre' }
+        ]);
+        return base.concat([{ t: 'note', texte: 'Le contenu de cette partie se modifie dans son onglet.', aller: ONGLET_DE[s.type] }]);
+      },
+      ajouteur: (arr, apresAjout) => {
+        const choix = el('select', { style: 'padding:9px 12px;border:1px solid var(--ligne);background:#fff;font:inherit;border-radius:3px' },
+          Object.keys(window.CSC_PARTIES).filter((t) => t === 'libre' || !arr.some((s) => s.type === t))
+            .map((t) => el('option', { value: t }, t === 'libre' ? 'Partie libre (texte, photo, bouton) — à créer' : window.CSC_PARTIES[t].nom)));
+        return el('div', { class: 'bloc', style: 'margin:18px 0 0;background:var(--papier)' },
+          el('h3', { style: 'font-size:1.25rem' }, 'Ajouter une partie'),
+          el('div', { class: 'ligne-boutons', style: 'align-items:center' }, choix,
+            el('button', { type: 'button', class: 'btn btn-bordeaux btn-petit', onclick: () => {
+              const t = choix.value, libre = t === 'libre';
+              const n = window.CSC_NOUVELLE_PARTIE(t, !libre);
+              arr.push(n); apresAjout(n);
+              toast(libre ? 'Partie libre ajoutée en bas de la liste, masquée : remplissez-la, puis cochez « Partie publiée ».' : 'Partie ajoutée en bas de la liste. Déplacez-la avec les flèches.', 'ok');
+            } }, 'Ajouter')),
+          el('span', { class: 'aide', style: 'margin-top:10px' }, 'Les parties déjà présentes sur la page ne sont pas proposées. Une « partie libre » permet de créer une rubrique de votre choix.'));
+      }
+    };
+    c.append(el('div', { class: 'bloc' },
+      el('span', { class: 'aide' }, 'Utilisez ↑ et ↓ pour changer l\'ordre. Cliquez sur une partie pour la régler. Vérifiez le résultat avec « Aperçu du site ».'),
+      champListe(f, d)));
+  }
+
   /* ---------------- Affichage des rubriques ---------------- */
   let rubriqueActive = 'general';
 
@@ -401,6 +583,7 @@
     if (s.aide) c.append(el('p', { class: 'aide-section' }, s.aide));
     if (s.special) s.special(c);
     else s.blocs.forEach((b) => {
+      if (b.partie) { c.append(blocPartie(b.partie)); return; }
       const bloc = el('div', { class: 'bloc' });
       if (b.titre) bloc.append(el('h3', {}, b.titre));
       if (b.aide) bloc.append(el('span', { class: 'aide' }, b.aide));
