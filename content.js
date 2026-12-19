@@ -1,6 +1,6 @@
 /* =====================================================================
    CONTENU DU SITE — Chaque Sourire Compte
-   Généré par l'espace administrateur le 19/12/2026 09:49:39.
+   Généré par l'espace administrateur le 19/12/2026 10:34:03.
    Ne pas modifier à la main : utilisez admin.html.
    ===================================================================== */
 window.SITE_CONTENT = {
@@ -37,7 +37,7 @@ window.SITE_CONTENT = {
     "whatsapp": "https://chat.whatsapp.com/GWmTotTKCaHGXRPcwQzUxV"
   },
   "chiffres": {
-    "mis_a_jour_le": "2026-12-16",
+    "mis_a_jour_le": "2026-12-19",
     "url_compteur_auto": "",
     "compteurs": [
       {
@@ -91,7 +91,7 @@ window.SITE_CONTENT = {
       },
       {
         "libelle": "Abonnés Instagram",
-        "valeur": 993,
+        "valeur": 994,
         "avant": "",
         "apres": "",
         "reseau": "instagram"
@@ -152,6 +152,11 @@ window.SITE_CONTENT = {
         "date": "2027",
         "titre": "Un local, Créteil et deux missions",
         "texte": "Ouverture prochaine de notre local, lancement d'actions à Créteil, mission au Maroc en février et au Sénégal en octobre."
+      },
+      {
+        "date": "",
+        "titre": "",
+        "texte": ""
       }
     ]
   },
@@ -178,33 +183,6 @@ window.SITE_CONTENT = {
     }
   ],
   "poles": [
-    {
-      "id": "education",
-      "icone": "education",
-      "nom": "Éducation",
-      "resume": "Soutien scolaire, accompagnement et accès au savoir pour donner à chacun les moyens de réussir.",
-      "description": "Le pôle Éducation agit pour l'égalité des chances. Nos bénévoles accompagnent des enfants et des jeunes dans leur scolarité, organisent des ateliers et collectent des fournitures pour ceux qui en manquent.\n\nNous croyons que l'éducation est l'une des clés les plus durables pour sortir de la précarité.",
-      "actions": [
-        "Soutien scolaire et aide aux devoirs",
-        "Collecte et distribution de fournitures scolaires",
-        "Ateliers d'orientation et de méthodologie",
-        "Actions éducatives lors des missions humanitaires"
-      ],
-      "images": [
-        {
-          "src": "",
-          "legende": "Atelier de soutien scolaire"
-        },
-        {
-          "src": "",
-          "legende": "Distribution de fournitures"
-        },
-        {
-          "src": "",
-          "legende": "Nos bénévoles en action"
-        }
-      ]
-    },
     {
       "id": "maraude",
       "icone": "maraude",
@@ -287,33 +265,6 @@ window.SITE_CONTENT = {
       ]
     },
     {
-      "id": "humanitaire",
-      "icone": "humanitaire",
-      "nom": "Humanitaire",
-      "resume": "Préparer et mener nos missions à l'étranger : Maroc en février 2027, Sénégal en octobre 2027.",
-      "description": "Le pôle Humanitaire porte nos projets internationaux. Il prépare les missions de A à Z : identification des besoins avec nos partenaires sur place, collecte de fonds et de matériel, logistique et organisation des équipes.\n\nAprès notre action auprès des orphelinats en Algérie avec El Baraka, deux missions sont en préparation pour 2027 : la région d'Al Haouz au Maroc, puis le Sénégal.",
-      "actions": [
-        "Mission au Maroc, région d'Al Haouz — février 2027",
-        "Mission au Sénégal — octobre 2027",
-        "Soutien aux orphelinats en Algérie (été 2026)",
-        "Collecte de fonds et de matériel pour les missions"
-      ],
-      "images": [
-        {
-          "src": "",
-          "legende": "Préparation de mission"
-        },
-        {
-          "src": "",
-          "legende": "Soutien aux orphelinats en Algérie"
-        },
-        {
-          "src": "",
-          "legende": "Matériel collecté"
-        }
-      ]
-    },
-    {
       "id": "prevention",
       "icone": "prevention",
       "nom": "Prévention",
@@ -339,6 +290,60 @@ window.SITE_CONTENT = {
           "legende": "Campagne sur les réseaux"
         }
       ]
+    },
+    {
+      "id": "education",
+      "icone": "education",
+      "nom": "Éducation",
+      "resume": "Soutien scolaire, accompagnement et accès au savoir pour donner à chacun les moyens de réussir.",
+      "description": "Le pôle Éducation agit pour l'égalité des chances. Nos bénévoles accompagnent des enfants et des jeunes dans leur scolarité, organisent des ateliers et collectent des fournitures pour ceux qui en manquent.\n\nNous croyons que l'éducation est l'une des clés les plus durables pour sortir de la précarité.",
+      "actions": [
+        "Soutien scolaire et aide aux devoirs",
+        "Collecte et distribution de fournitures scolaires",
+        "Ateliers d'orientation et de méthodologie",
+        "Actions éducatives lors des missions humanitaires"
+      ],
+      "images": [
+        {
+          "src": "",
+          "legende": "Atelier de soutien scolaire"
+        },
+        {
+          "src": "",
+          "legende": "Distribution de fournitures"
+        },
+        {
+          "src": "",
+          "legende": "Nos bénévoles en action"
+        }
+      ]
+    },
+    {
+      "id": "humanitaire",
+      "icone": "humanitaire",
+      "nom": "Humanitaire",
+      "resume": "Préparer et mener nos missions à l'étranger : Maroc en février 2027, Sénégal en octobre 2027.",
+      "description": "Le pôle Humanitaire porte nos projets internationaux. Il prépare les missions de A à Z : identification des besoins avec nos partenaires sur place, collecte de fonds et de matériel, logistique et organisation des équipes.\n\nAprès notre action auprès des orphelinats en Algérie avec El Baraka, deux missions sont en préparation pour 2027 : la région d'Al Haouz au Maroc, puis le Sénégal.",
+      "actions": [
+        "Mission au Maroc, région d'Al Haouz — février 2027",
+        "Mission au Sénégal — octobre 2027",
+        "Soutien aux orphelinats en Algérie (été 2026)",
+        "Collecte de fonds et de matériel pour les missions"
+      ],
+      "images": [
+        {
+          "src": "",
+          "legende": "Préparation de mission"
+        },
+        {
+          "src": "",
+          "legende": "Soutien aux orphelinats en Algérie"
+        },
+        {
+          "src": "",
+          "legende": "Matériel collecté"
+        }
+      ]
     }
   ],
   "projets": [
@@ -350,19 +355,6 @@ window.SITE_CONTENT = {
       "date_depart": "2027-02-01",
       "statut": "En préparation",
       "description": "Direction la région d'Al Haouz, au pied du Haut Atlas, toujours marquée par le séisme de septembre 2023. Avec notre partenaire La Maison Bleue, nos bénévoles iront à la rencontre des familles et des villages pour apporter leur aide. Cette aide sera concrétisée par la rénovation d'une école, des dons de forunitures scolaires, la plantation d'arbres fruitiers, la création de puits..",
-      "image": {
-        "src": "",
-        "legende": ""
-      }
-    },
-    {
-      "titre": "Mission Sénégal",
-      "pays": "Sénégal",
-      "lieu": "Sénégal",
-      "periode": "Octobre 2027",
-      "date_depart": "2027-10-01",
-      "statut": "En préparation",
-      "description": "Notre deuxième mission humanitaire de 2027. Le programme se construit actuellement avec le bureau de l'association : actions sur place, collecte de matériel et préparation logistique.",
       "image": {
         "src": "",
         "legende": ""
@@ -460,14 +452,6 @@ window.SITE_CONTENT = {
       {
         "libelle": "Date de création",
         "valeur": "18 mars 2025"
-      },
-      {
-        "libelle": "Siège social",
-        "valeur": "2 rue de la Mare Pasloue, 78200 Magnanville"
-      },
-      {
-        "libelle": "Local",
-        "valeur": "2 rue de la Mare Pasloue, 78200 Magnanville"
       },
       {
         "libelle": "Numéro RNA",
@@ -633,7 +617,7 @@ window.SITE_CONTENT = {
     {
       "type": "infos",
       "id": "infos",
-      "visible": false,
+      "visible": true,
       "menu": false,
       "menu_label": "Infos",
       "sur_titre": "L'association en bref",
