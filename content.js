@@ -1,6 +1,6 @@
 /* =====================================================================
    CONTENU DU SITE — Chaque Sourire Compte
-   Généré par l'espace administrateur le 19/12/2026 10:34:03.
+   Généré par l'espace administrateur le 19/12/2026 10:36:13.
    Ne pas modifier à la main : utilisez admin.html.
    ===================================================================== */
 window.SITE_CONTENT = {
@@ -49,7 +49,7 @@ window.SITE_CONTENT = {
       },
       {
         "libelle": "Actions réalisées",
-        "valeur": 100,
+        "valeur": 200,
         "avant": "+",
         "apres": "",
         "reseau": ""
