@@ -1,6 +1,6 @@
 /* =====================================================================
    CONTENU DU SITE — Chaque Sourire Compte
-   Généré par l'espace administrateur le 18/12/2026 23:53:13.
+   Généré par l'espace administrateur le 19/12/2026 09:49:39.
    Ne pas modifier à la main : utilisez admin.html.
    ===================================================================== */
 window.SITE_CONTENT = {
@@ -463,7 +463,7 @@ window.SITE_CONTENT = {
       },
       {
         "libelle": "Siège social",
-        "valeur": "23 rue des Brosses, 78200 Magnanville"
+        "valeur": "2 rue de la Mare Pasloue, 78200 Magnanville"
       },
       {
         "libelle": "Local",
@@ -487,7 +487,7 @@ window.SITE_CONTENT = {
     "membres": [
       {
         "nom": "Laouar Ayoub",
-        "role": "Président(e)",
+        "role": "Président",
         "photo": "",
         "texte": "Président et fondateur de l'association Chaque Sourire Compte."
       },
@@ -510,20 +510,20 @@ window.SITE_CONTENT = {
         "texte": "Vice-président et membre fondateur de l'association."
       },
       {
-        "nom": "\"nom\" Habiba",
+        "nom": "Salhi Habiba",
         "role": "Trésorière",
         "photo": "",
         "texte": "Trésorière et membre fondatrice de l'association."
       },
       {
-        "nom": "\"nom\" Nafissa",
+        "nom": "Salhi Nafissa",
         "role": "Secrétaire",
         "photo": "",
         "texte": "Secrétaire et membre fondatrice de l'association."
       },
       {
         "nom": "Laouar Ibtissem",
-        "role": "Vice-secrétaire",
+        "role": "Secrétaire adjointe",
         "photo": "",
         "texte": "Vice-secrétaire et membre fondatrice de l'association."
       }
@@ -699,7 +699,7 @@ window.SITE_CONTENT = {
     {
       "type": "bureau",
       "id": "bureau",
-      "visible": false,
+      "visible": true,
       "menu": false,
       "menu_label": "Le bureau",
       "sur_titre": "Notre équipe",
