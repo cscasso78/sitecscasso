@@ -1,6 +1,6 @@
 /* =====================================================================
    CONTENU DU SITE — Chaque Sourire Compte
-   Généré par l'espace administrateur le 19/12/2026 10:36:13.
+   Généré par l'espace administrateur le 20/12/2026 12:29:58.
    Ne pas modifier à la main : utilisez admin.html.
    ===================================================================== */
 window.SITE_CONTENT = {
@@ -37,7 +37,7 @@ window.SITE_CONTENT = {
     "whatsapp": "https://chat.whatsapp.com/GWmTotTKCaHGXRPcwQzUxV"
   },
   "chiffres": {
-    "mis_a_jour_le": "2026-12-19",
+    "mis_a_jour_le": "2026-12-20",
     "url_compteur_auto": "",
     "compteurs": [
       {
@@ -49,7 +49,7 @@ window.SITE_CONTENT = {
       },
       {
         "libelle": "Actions réalisées",
-        "valeur": 200,
+        "valeur": 100,
         "avant": "+",
         "apres": "",
         "reseau": ""
@@ -77,28 +77,28 @@ window.SITE_CONTENT = {
       },
       {
         "libelle": "Abonnés TikTok",
-        "valeur": 2042,
+        "valeur": 2045,
         "avant": "",
         "apres": "",
         "reseau": "tiktok"
       },
       {
         "libelle": "Abonnés Snapchat",
-        "valeur": 1260,
+        "valeur": 1261,
         "avant": "",
         "apres": "",
         "reseau": "snapchat"
       },
       {
         "libelle": "Abonnés Instagram",
-        "valeur": 994,
+        "valeur": 1004,
         "avant": "",
         "apres": "",
         "reseau": "instagram"
       },
       {
         "libelle": "Abonnés Facebook",
-        "valeur": 639,
+        "valeur": 640,
         "avant": "",
         "apres": "",
         "reseau": "facebook"
@@ -152,11 +152,6 @@ window.SITE_CONTENT = {
         "date": "2027",
         "titre": "Un local, Créteil et deux missions",
         "texte": "Ouverture prochaine de notre local, lancement d'actions à Créteil, mission au Maroc en février et au Sénégal en octobre."
-      },
-      {
-        "date": "",
-        "titre": "",
-        "texte": ""
       }
     ]
   },
@@ -183,6 +178,33 @@ window.SITE_CONTENT = {
     }
   ],
   "poles": [
+    {
+      "id": "education",
+      "icone": "education",
+      "nom": "Éducation",
+      "resume": "Soutien scolaire, accompagnement et accès au savoir pour donner à chacun les moyens de réussir.",
+      "description": "Le pôle Éducation agit pour l'égalité des chances. Nos bénévoles accompagnent des enfants et des jeunes dans leur scolarité, organisent des ateliers et collectent des fournitures pour ceux qui en manquent.\n\nNous croyons que l'éducation est l'une des clés les plus durables pour sortir de la précarité.",
+      "actions": [
+        "Soutien scolaire et aide aux devoirs",
+        "Collecte et distribution de fournitures scolaires",
+        "Ateliers d'orientation et de méthodologie",
+        "Actions éducatives lors des missions humanitaires"
+      ],
+      "images": [
+        {
+          "src": "",
+          "legende": "Atelier de soutien scolaire"
+        },
+        {
+          "src": "",
+          "legende": "Distribution de fournitures"
+        },
+        {
+          "src": "",
+          "legende": "Nos bénévoles en action"
+        }
+      ]
+    },
     {
       "id": "maraude",
       "icone": "maraude",
@@ -265,60 +287,6 @@ window.SITE_CONTENT = {
       ]
     },
     {
-      "id": "prevention",
-      "icone": "prevention",
-      "nom": "Prévention",
-      "resume": "Sensibiliser, informer et prévenir les risques auprès des jeunes et du grand public.",
-      "description": "Le pôle Prévention mène des actions de sensibilisation sur des sujets qui touchent directement les jeunes et les familles : santé, conduites à risque, harcèlement, usage des réseaux sociaux…\n\nNous intervenons sous forme de stands, d'ateliers et de contenus diffusés sur nos réseaux sociaux.",
-      "actions": [
-        "Ateliers et interventions de sensibilisation",
-        "Stands d'information lors d'événements",
-        "Campagnes de prévention sur nos réseaux",
-        "Relais vers les structures spécialisées"
-      ],
-      "images": [
-        {
-          "src": "",
-          "legende": "Atelier de sensibilisation"
-        },
-        {
-          "src": "",
-          "legende": "Stand d'information"
-        },
-        {
-          "src": "",
-          "legende": "Campagne sur les réseaux"
-        }
-      ]
-    },
-    {
-      "id": "education",
-      "icone": "education",
-      "nom": "Éducation",
-      "resume": "Soutien scolaire, accompagnement et accès au savoir pour donner à chacun les moyens de réussir.",
-      "description": "Le pôle Éducation agit pour l'égalité des chances. Nos bénévoles accompagnent des enfants et des jeunes dans leur scolarité, organisent des ateliers et collectent des fournitures pour ceux qui en manquent.\n\nNous croyons que l'éducation est l'une des clés les plus durables pour sortir de la précarité.",
-      "actions": [
-        "Soutien scolaire et aide aux devoirs",
-        "Collecte et distribution de fournitures scolaires",
-        "Ateliers d'orientation et de méthodologie",
-        "Actions éducatives lors des missions humanitaires"
-      ],
-      "images": [
-        {
-          "src": "",
-          "legende": "Atelier de soutien scolaire"
-        },
-        {
-          "src": "",
-          "legende": "Distribution de fournitures"
-        },
-        {
-          "src": "",
-          "legende": "Nos bénévoles en action"
-        }
-      ]
-    },
-    {
       "id": "humanitaire",
       "icone": "humanitaire",
       "nom": "Humanitaire",
@@ -344,6 +312,33 @@ window.SITE_CONTENT = {
           "legende": "Matériel collecté"
         }
       ]
+    },
+    {
+      "id": "prevention",
+      "icone": "prevention",
+      "nom": "Prévention",
+      "resume": "Sensibiliser, informer et prévenir les risques auprès des jeunes et du grand public.",
+      "description": "Le pôle Prévention mène des actions de sensibilisation sur des sujets qui touchent directement les jeunes et les familles : santé, conduites à risque, harcèlement, usage des réseaux sociaux…\n\nNous intervenons sous forme de stands, d'ateliers et de contenus diffusés sur nos réseaux sociaux.",
+      "actions": [
+        "Ateliers et interventions de sensibilisation",
+        "Stands d'information lors d'événements",
+        "Campagnes de prévention sur nos réseaux",
+        "Relais vers les structures spécialisées"
+      ],
+      "images": [
+        {
+          "src": "",
+          "legende": "Atelier de sensibilisation"
+        },
+        {
+          "src": "",
+          "legende": "Stand d'information"
+        },
+        {
+          "src": "",
+          "legende": "Campagne sur les réseaux"
+        }
+      ]
     }
   ],
   "projets": [
@@ -355,6 +350,19 @@ window.SITE_CONTENT = {
       "date_depart": "2027-02-01",
       "statut": "En préparation",
       "description": "Direction la région d'Al Haouz, au pied du Haut Atlas, toujours marquée par le séisme de septembre 2023. Avec notre partenaire La Maison Bleue, nos bénévoles iront à la rencontre des familles et des villages pour apporter leur aide. Cette aide sera concrétisée par la rénovation d'une école, des dons de forunitures scolaires, la plantation d'arbres fruitiers, la création de puits..",
+      "image": {
+        "src": "",
+        "legende": ""
+      }
+    },
+    {
+      "titre": "Mission Sénégal",
+      "pays": "Sénégal",
+      "lieu": "Sénégal",
+      "periode": "Octobre 2027",
+      "date_depart": "2027-10-01",
+      "statut": "En préparation",
+      "description": "Notre deuxième mission humanitaire de 2027. Le programme se construit actuellement avec le bureau de l'association : actions sur place, collecte de matériel et préparation logistique.",
       "image": {
         "src": "",
         "legende": ""
@@ -452,6 +460,14 @@ window.SITE_CONTENT = {
       {
         "libelle": "Date de création",
         "valeur": "18 mars 2025"
+      },
+      {
+        "libelle": "Siège social",
+        "valeur": "2 rue de la Mare Pasloue, 78200 Magnanville"
+      },
+      {
+        "libelle": "Local",
+        "valeur": "2 rue de la Mare Pasloue, 78200 Magnanville"
       },
       {
         "libelle": "Numéro RNA",
@@ -617,7 +633,7 @@ window.SITE_CONTENT = {
     {
       "type": "infos",
       "id": "infos",
-      "visible": true,
+      "visible": false,
       "menu": false,
       "menu_label": "Infos",
       "sur_titre": "L'association en bref",
