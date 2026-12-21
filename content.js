@@ -1,6 +1,6 @@
 /* =====================================================================
    CONTENU DU SITE — Chaque Sourire Compte
-   Généré par l'espace administrateur le 21/12/2026 00:02:18.
+   Généré par l'espace administrateur le 21/12/2026 10:00:35.
    Ne pas modifier à la main : utilisez admin.html.
    ===================================================================== */
 window.SITE_CONTENT = {
@@ -129,7 +129,7 @@ window.SITE_CONTENT = {
   "histoire": {
     "etapes": [
       {
-        "date": "25 mars 2025",
+        "date": "18 mars 2025",
         "titre": "Création de l'association",
         "texte": "Un groupe de jeunes fonde Chaque Sourire Compte avec une ambition simple : redonner le sourire à ceux qui en ont le plus besoin."
       },
@@ -347,7 +347,7 @@ window.SITE_CONTENT = {
       "pays": "Maroc",
       "lieu": "Région d'Al Haouz, près de Marrakech",
       "periode": "Février 2027",
-      "date_depart": "2027-02-01",
+      "date_depart": "2027-02-15",
       "statut": "En préparation",
       "description": "Direction la région d'Al Haouz, au pied du Haut Atlas, toujours marquée par le séisme de septembre 2023. Avec notre partenaire La Maison Bleue, nos bénévoles iront à la rencontre des familles et des villages pour apporter leur aide. Cette aide sera concrétisée par la rénovation d'une école, des dons de forunitures scolaires, la plantation d'arbres fruitiers, la création de puits..",
       "image": {
@@ -635,8 +635,8 @@ window.SITE_CONTENT = {
       "menu": true,
       "menu_label": "Notre histoire",
       "sur_titre": "Notre histoire",
-      "titre": "De quelques jeunes à 150 bénévoles",
-      "intro": "Tout a commencé par une poignée de jeunes qui voulaient agir plutôt que regarder. Le 25 mars 2025, l'association Chaque Sourire Compte voit le jour et en quelques mois, l'association est devenue un grand collectif organisé en six pôles.",
+      "titre": "De quelques jeunes à 160 bénévoles",
+      "intro": "Tout a commencé par une poignée de jeunes qui voulaient agir plutôt que regarder. Le 18 mars 2025, l'association Chaque Sourire Compte voit le jour et en quelques mois, l'association est devenue un grand collectif organisé en six pôles.",
       "centre": false
     },
     {
