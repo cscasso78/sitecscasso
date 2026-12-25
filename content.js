@@ -1,6 +1,6 @@
 /* =====================================================================
    CONTENU DU SITE — Chaque Sourire Compte
-   Généré par l'espace administrateur le 25/12/2026 11:26:07.
+   Généré par l'espace administrateur le 25/12/2026 11:36:35.
    Ne pas modifier à la main : utilisez admin.html.
    ===================================================================== */
 window.SITE_CONTENT = {
@@ -357,70 +357,121 @@ window.SITE_CONTENT = {
     }
   ],
   "partenaires": {
-    "enseignes": [
+    "groupes": [
       {
-        "nom": "Auchan",
-        "logo": "https://tse2.mm.bing.net/th/id/OIP.roysPX2PPDwRRwJjl5iysQHaFP?r=0&pid=Api&h=220&P=0",
-        "lien": "https://mantes.aushopping.com/magasins/auchan-mantes"
+        "titre": "Enseignes partenaires",
+        "style": "logos",
+        "partenaires": [
+          {
+            "nom": "Auchan",
+            "etiquette": "",
+            "texte": "",
+            "logo": "https://tse2.mm.bing.net/th/id/OIP.roysPX2PPDwRRwJjl5iysQHaFP?r=0&pid=Api&h=220&P=0",
+            "lien": "https://mantes.aushopping.com/magasins/auchan-mantes"
+          },
+          {
+            "nom": "Hmarket",
+            "etiquette": "",
+            "texte": "",
+            "logo": "https://tse3.mm.bing.net/th/id/OIP.Gt_MPCARdoVOYtkwsFz13wAAAA?r=0&pid=Api&h=220&P=0",
+            "lien": "https://hmarket.fr/"
+          },
+          {
+            "nom": "Decathlon",
+            "etiquette": "",
+            "texte": "",
+            "logo": "https://tse3.mm.bing.net/th/id/OIP.gy8q_j6NyqHo0TDZ3_jSvgHaEK?r=0&pid=Api&h=220&P=0",
+            "lien": "https://www.decathlon.fr/store-view/magasin-de-sports-mantes-la-jolie-buchelay-0070012500125"
+          },
+          {
+            "nom": "Stokomani",
+            "etiquette": "",
+            "texte": "",
+            "logo": "https://tse4.mm.bing.net/th/id/OIP.T30x7q60p03Dlir7JW1UwwHaC0?r=0&pid=Api&h=220&P=0",
+            "lien": "https://www.stokomani.fr/pages/boutique-stokomani-buchelay-78200"
+          },
+          {
+            "nom": "L'excellence",
+            "etiquette": "",
+            "texte": "",
+            "logo": "",
+            "lien": "https://www.facebook.com/B.Lexcellence78/"
+          }
+        ]
       },
       {
-        "nom": "Hmarket",
-        "logo": "https://tse3.mm.bing.net/th/id/OIP.Gt_MPCARdoVOYtkwsFz13wAAAA?r=0&pid=Api&h=220&P=0",
-        "lien": "https://hmarket.fr/"
+        "titre": "Associations partenaires",
+        "style": "cartes",
+        "partenaires": [
+          {
+            "nom": "La Maison Bleue",
+            "etiquette": "Maroc",
+            "texte": "Association partenaire au Maroc, à nos côtés pour la mission dans la région d'Al Haouz.",
+            "logo": "",
+            "lien": "https://lamaisonbleuemarrakech.com/en/home/"
+          },
+          {
+            "nom": "Graines d'Orateurs",
+            "etiquette": "France",
+            "texte": "Association partenaire en France.",
+            "logo": "",
+            "lien": "https://www.grainedorateur93.fr/"
+          },
+          {
+            "nom": "El Baraka",
+            "etiquette": "Algérie",
+            "texte": "Partenaire de notre action auprès des orphelinats en Algérie, après les incendies de l'été 2026.",
+            "logo": "",
+            "lien": "https://www.associationalbaraka.com/public/ACCUEIL"
+          }
+        ]
       },
       {
-        "nom": "Decathlon",
-        "logo": "https://tse3.mm.bing.net/th/id/OIP.gy8q_j6NyqHo0TDZ3_jSvgHaEK?r=0&pid=Api&h=220&P=0",
-        "lien": "https://www.decathlon.fr/store-view/magasin-de-sports-mantes-la-jolie-buchelay-0070012500125"
+        "titre": "Hôpitaux partenaires",
+        "style": "cartes",
+        "partenaires": [
+          {
+            "nom": "Hôpital NOVO",
+            "etiquette": "Pontoise",
+            "texte": "Une distribution de jouets pour les enfants malades a été effectuée dans cet hôpital et de nombreuses actions à venir y auront lieues incha'Allah.",
+            "logo": "https://rd.search.yahoo.com/_ylt=A2RSa9mrRS5r5wIA9gNlAQx.;_ylu=Y29sbwNldS13ZXN0LTEEcG9zAzEEdnRpZAMEc2VjA3Ny/RV=2/RE=1799404203/RO=10/RU=https%3a%2f%2fetablissements.fhf.fr%2fannuaire%2fstructure%2fstructure2605/RK=0/RS=ZO6rF3H.bHPK0r4j6N3OFDlP18U-",
+            "lien": "https://www.hopital-novo.fr/lhopital/propos/nos-sites/site-pontoise"
+          },
+          {
+            "nom": "Hôpital intercommunal",
+            "etiquette": "Poissy",
+            "texte": "Une distribution de jouets pour les enfants malades a été effectuée dans cet hôpital et de nombreuses actions à venir y auront lieues incha'Allah.",
+            "logo": "https://rd.search.yahoo.com/_ylt=A2RSTUf6RS5rxQIAztplAQx.;_ylu=Y29sbwNldS13ZXN0LTEEcG9zAzEEdnRpZAMEc2VjA3Ny/RV=2/RE=1799404282/RO=10/RU=https%3a%2f%2fwww.doctolib.fr%2fhopital-public%2fpoissy%2fcentre-hospitalier-intercommunal-poissy-saint-germain-en-laye/RK=0/RS=I1jQnb5s9GpgwRfey8Ckjx22pmY-",
+            "lien": "https://www.ghtyvelinesnord.fr/les-etablissements-de-sante/chi-poissy-saint-germain-en-laye/"
+          },
+          {
+            "nom": "Hôpital François Quesnay",
+            "etiquette": "Mantes-La-Jolie",
+            "texte": "Une distribution de jouets pour les enfants malades a été effectuée dans cet hôpital et de nombreuses actions à venir y auront lieues incha'Allah.",
+            "logo": "https://rd.search.yahoo.com/_ylt=A2RSa9lkRi5r5wIAxgtlAQx.;_ylu=Y29sbwNldS13ZXN0LTEEcG9zAzEEdnRpZAMEc2VjA3Ny/RV=2/RE=1799404388/RO=10/RU=https%3a%2f%2fwww.ghtyvelinesnord.fr%2fservices%2fcardiologie%2fch-mantes-la-jolie%2f/RK=0/RS=uwj0K6JBJdUALuJ8RJIppkrU0A0-",
+            "lien": "https://www.ghtyvelinesnord.fr/les-etablissements-de-sante/ch-mantes-la-jolie/"
+          }
+        ]
       },
       {
-        "nom": "Stokomani",
-        "logo": "https://tse4.mm.bing.net/th/id/OIP.T30x7q60p03Dlir7JW1UwwHaC0?r=0&pid=Api&h=220&P=0",
-        "lien": "https://www.stokomani.fr/pages/boutique-stokomani-buchelay-78200"
-      },
-      {
-        "nom": "L'excellence",
-        "logo": "",
-        "lien": "https://www.facebook.com/B.Lexcellence78/"
-      }
-    ],
-    "associations": [
-      {
-        "nom": "La Maison Bleue",
-        "pays": "Maroc",
-        "texte": "Association partenaire au Maroc, à nos côtés pour la mission dans la région d'Al Haouz.",
-        "logo": "",
-        "lien": "https://lamaisonbleuemarrakech.com/en/home/"
-      },
-      {
-        "nom": "Graines d'Orateurs",
-        "pays": "France",
-        "texte": "Association partenaire en France.",
-        "logo": "",
-        "lien": "https://www.grainedorateur93.fr/"
-      },
-      {
-        "nom": "El Baraka",
-        "pays": "Algérie",
-        "texte": "Partenaire de notre action auprès des orphelinats en Algérie, après les incendies de l'été 2026.",
-        "logo": "",
-        "lien": "https://www.associationalbaraka.com/public/ACCUEIL"
-      }
-    ],
-    "villes": [
-      {
-        "nom": "Magnanville",
-        "departement": "Yvelines (78)",
-        "texte": "Commune partenaire et fondatrice qui soutient grandement nos actions.",
-        "logo": "",
-        "lien": "https://www.magnanville.fr/"
-      },
-      {
-        "nom": "Mantes-La-Jolie",
-        "departement": "Yvelines (78)",
-        "texte": "Commune partenaire qui nous est d'une grande aide qui soutient nos actions.",
-        "logo": "",
-        "lien": ""
+        "titre": "Villes qui nous soutiennent",
+        "style": "cartes",
+        "partenaires": [
+          {
+            "nom": "Magnanville",
+            "etiquette": "Yvelines (78)",
+            "texte": "Commune partenaire et fondatrice qui soutient grandement nos actions.",
+            "logo": "",
+            "lien": "https://www.magnanville.fr/"
+          },
+          {
+            "nom": "Mantes-La-Jolie",
+            "etiquette": "Yvelines (78)",
+            "texte": "Commune partenaire qui nous est d'une grande aide qui soutient nos actions.",
+            "logo": "",
+            "lien": ""
+          }
+        ]
       }
     ]
   },
