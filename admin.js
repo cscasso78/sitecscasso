@@ -286,26 +286,29 @@
         ] }
       ] },
     { id: 'partenaires', titre: 'Partenaires', icone: 'poignee',
-      aide: 'Les enseignes, associations et villes partenaires. Sans logo, le nom s\'affiche en toutes lettres.',
+      aide: 'Vos partenaires, rangés par catégories. Vous pouvez créer, renommer, réordonner ou supprimer des catégories (ex. : « Hôpitaux partenaires »), puis y ajouter des partenaires.',
       blocs: [
         { partie: 'partenaires' },
-        { titre: 'Enseignes partenaires', champs: [
-          { c: 'partenaires.enseignes', t: 'liste', element: 'Enseigne', titreElement: 'nom', nouveau: { nom: '', logo: '', lien: '' }, champs: [
-            { c: 'nom', l: 'Nom' }, { ...image('logo', 'Logo (facultatif)'), logo: true }, { c: 'lien', l: 'Site internet (facultatif)', t: 'url' }
-          ] }
-        ] },
-        { titre: 'Villes qui nous soutiennent', champs: [
-          { c: 'partenaires.villes', t: 'liste', element: 'Ville', titreElement: 'nom', sousTitre: 'departement', nouveau: { nom: '', departement: 'Yvelines (78)', texte: '', logo: '', lien: '' }, champs: [
-            { c: 'nom', l: 'Nom de la ville' }, { c: 'departement', l: 'Département', aide: 'Ex. : Yvelines (78)' },
-            { c: 'texte', l: 'Description (facultatif)', t: 'textarea', court: true },
-            { ...image('logo', 'Blason ou logo (facultatif)'), logo: true }, { c: 'lien', l: 'Site de la mairie (facultatif)', t: 'url' }
-          ] }
-        ] },
-        { titre: 'Associations partenaires', champs: [
-          { c: 'partenaires.associations', t: 'liste', element: 'Association', titreElement: 'nom', sousTitre: 'pays', nouveau: { nom: '', pays: '', texte: '', logo: '', lien: '' }, champs: [
-            { c: 'nom', l: 'Nom' }, { c: 'pays', l: 'Pays' }, { c: 'texte', l: 'Description du partenariat', t: 'textarea', court: true },
-            { ...image('logo', 'Logo (facultatif)'), logo: true }, { c: 'lien', l: 'Site ou page (facultatif)', t: 'url' }
-          ] }
+        { titre: 'Catégories de partenaires', aide: 'Cliquez sur une catégorie pour la modifier et gérer ses partenaires. Une catégorie vide n\'apparaît pas sur le site.', champs: [
+          { c: 'partenaires.groupes', t: 'liste', element: 'Catégorie', titreElement: 'titre',
+            titreDe: (g, i) => (g.titre || `Catégorie ${i + 1}`) + ` — ${(g.partenaires || []).length} partenaire${(g.partenaires || []).length > 1 ? 's' : ''}`,
+            confirmSuppr: (g) => `Supprimer la catégorie « ${g.titre || 'sans titre'} » et TOUS ses partenaires ?`,
+            nouveau: () => ({ titre: 'Nouvelle catégorie', style: 'cartes', partenaires: [] }),
+            champs: [
+              { c: 'titre', l: 'Titre de la catégorie', aide: 'Ex. : Hôpitaux partenaires, Écoles partenaires, Villes qui nous soutiennent…' },
+              { c: 'style', l: 'Affichage', t: 'select', options: [
+                ['cartes', 'Cartes (nom, petite étiquette, description, logo)'],
+                ['logos', 'Logos seuls (ou nom en grand si pas de logo)']] },
+              { c: 'partenaires', l: 'Partenaires de cette catégorie', t: 'liste', sous: true, element: 'Partenaire', titreElement: 'nom', sousTitre: 'etiquette',
+                nouveau: { nom: '', etiquette: '', texte: '', logo: '', lien: '' },
+                champs: [
+                  { c: 'nom', l: 'Nom' },
+                  { c: 'etiquette', l: 'Petite étiquette (facultatif)', aide: 'Affichée au-dessus du nom, ex. : Maroc, Yvelines (78), Paris… (mode « Cartes » uniquement)' },
+                  { c: 'texte', l: 'Description (facultatif)', t: 'textarea', court: true },
+                  { c: 'logo', l: 'Logo (facultatif)', t: 'image', logo: true },
+                  { c: 'lien', l: 'Site internet (facultatif)', t: 'url' }
+                ] }
+            ] }
         ] }
       ] },
 

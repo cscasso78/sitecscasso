@@ -66,10 +66,24 @@ window.CSC_MIGRER = function (C) {
   if (C.contact.whatsapp === undefined) C.contact.whatsapp = 'https://chat.whatsapp.com/GWmTotTKCaHGXRPcwQzUxV';
 
   C.partenaires = C.partenaires || {};
-  if (!Array.isArray(C.partenaires.villes)) {
+  if (!Array.isArray(C.partenaires.groupes) && !Array.isArray(C.partenaires.villes)) {
     C.partenaires.villes = [
       { nom: 'Magnanville', departement: 'Yvelines (78)', texte: 'Commune partenaire qui soutient nos actions.', logo: '', lien: '' }
     ];
+  }
+
+  // Partenaires : anciennes catégories fixes → catégories libres (contenu conservé)
+  const P = C.partenaires;
+  if (!Array.isArray(P.groupes)) {
+    P.groupes = [
+      { titre: 'Enseignes partenaires', style: 'logos',
+        partenaires: (P.enseignes || []).map((e) => ({ nom: e.nom || '', etiquette: '', texte: e.texte || '', logo: e.logo || '', lien: e.lien || '' })) },
+      { titre: 'Associations partenaires', style: 'cartes',
+        partenaires: (P.associations || []).map((a) => ({ nom: a.nom || '', etiquette: a.pays || '', texte: a.texte || '', logo: a.logo || '', lien: a.lien || '' })) },
+      { titre: 'Villes qui nous soutiennent', style: 'cartes',
+        partenaires: (P.villes || []).map((v) => ({ nom: v.nom || '', etiquette: v.departement || '', texte: v.texte || '', logo: v.logo || '', lien: v.lien || '' })) }
+    ];
+    delete P.enseignes; delete P.associations; delete P.villes;
   }
 
   /* --- Nouvelles rubriques (ajoutées seulement si elles n'existent pas) --- */

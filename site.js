@@ -224,24 +224,28 @@
     },
 
     partenaires: (s) => {
-      const P = C.partenaires || {};
-      const carte = (a, etiquette) => `
+      const groupes = (C.partenaires?.groupes || []).filter((g) => (g.partenaires || []).some((x) => x.nom || x.logo));
+      const carte = (a) => `
         <a class="association" ${lienExt(a.lien)}>
           ${a.logo ? `<img src="${esc(a.logo)}" alt="">` : ''}
-          <span class="pays">${I.lieu}${esc(etiquette)}</span>
+          ${a.etiquette ? `<span class="pays">${I.lieu}${esc(a.etiquette)}</span>` : ''}
           <h4>${esc(a.nom)}</h4>${a.texte ? `<p>${esc(a.texte)}</p>` : ''}
         </a>`;
+      const logo = (e) => `
+        <a class="enseigne" ${lienExt(e.lien)}>${e.logo ? `<img src="${esc(e.logo)}" alt="${esc(e.nom)}">` : `<span>${esc(e.nom)}</span>`}</a>`;
       return `
       <div class="wrap">
         ${entete(s)}
         <div class="apparait">
-          ${(P.enseignes || []).length ? `<h3 class="groupe-titre">Enseignes partenaires</h3>
-          <div class="enseignes">${P.enseignes.map((e) => `
-            <a class="enseigne" ${lienExt(e.lien)}>${e.logo ? `<img src="${esc(e.logo)}" alt="${esc(e.nom)}">` : `<span>${esc(e.nom)}</span>`}</a>`).join('')}</div>` : ''}
-          ${(P.associations || []).length ? `<h3 class="groupe-titre">Associations partenaires</h3>
-          <div class="associations">${P.associations.map((a) => carte(a, a.pays)).join('')}</div>` : ''}
-          ${(P.villes || []).length ? `<h3 class="groupe-titre" style="margin-top:70px">Villes qui nous soutiennent</h3>
-          <div class="associations villes">${P.villes.map((v) => carte(v, v.departement || 'Ville partenaire')).join('')}</div>` : ''}
+          ${groupes.map((g) => {
+            const liste = (g.partenaires || []).filter((x) => x.nom || x.logo);
+            return `<div class="groupe-partenaires">
+              ${g.titre ? `<h3 class="groupe-titre">${esc(g.titre)}</h3>` : ''}
+              ${g.style === 'logos'
+                ? `<div class="enseignes">${liste.map(logo).join('')}</div>`
+                : `<div class="associations">${liste.map(carte).join('')}</div>`}
+            </div>`;
+          }).join('')}
           <p class="devenir-partenaire">Vous représentez une entreprise, une association ou une commune ? <a href="#${idDe('contact')}">Devenons partenaires.</a></p>
         </div>
       </div>`;

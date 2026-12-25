@@ -438,3 +438,8 @@ body.bloque{overflow:hidden}
   .comptes,.transparence-grille,.libre-grille.avec-image{grid-template-columns:1fr}
 }
 .info dd{overflow-wrap:anywhere}
+
+/* Catégories de partenaires */
+.groupe-partenaires+.groupe-partenaires{margin-top:70px}
+.groupe-partenaires .enseignes{margin-bottom:0}
+.groupe-partenaires .associations{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
