@@ -1,6 +1,6 @@
 /* =====================================================================
    CONTENU DU SITE — Chaque Sourire Compte
-   Généré par l'espace administrateur le 25/12/2026 11:36:35.
+   Généré par l'espace administrateur le 25/12/2026 11:42:31.
    Ne pas modifier à la main : utilisez admin.html.
    ===================================================================== */
 window.SITE_CONTENT = {
@@ -433,21 +433,21 @@ window.SITE_CONTENT = {
           {
             "nom": "Hôpital NOVO",
             "etiquette": "Pontoise",
-            "texte": "Une distribution de jouets pour les enfants malades a été effectuée dans cet hôpital et de nombreuses actions à venir y auront lieues incha'Allah.",
+            "texte": "Une distribution de jouets pour les enfants malades a été effectuée dans cet hôpital et de nombreuses actions à venir y auront lieues.",
             "logo": "https://rd.search.yahoo.com/_ylt=A2RSa9mrRS5r5wIA9gNlAQx.;_ylu=Y29sbwNldS13ZXN0LTEEcG9zAzEEdnRpZAMEc2VjA3Ny/RV=2/RE=1799404203/RO=10/RU=https%3a%2f%2fetablissements.fhf.fr%2fannuaire%2fstructure%2fstructure2605/RK=0/RS=ZO6rF3H.bHPK0r4j6N3OFDlP18U-",
             "lien": "https://www.hopital-novo.fr/lhopital/propos/nos-sites/site-pontoise"
           },
           {
             "nom": "Hôpital intercommunal",
             "etiquette": "Poissy",
-            "texte": "Une distribution de jouets pour les enfants malades a été effectuée dans cet hôpital et de nombreuses actions à venir y auront lieues incha'Allah.",
+            "texte": "Une distribution de jouets pour les enfants malades a été effectuée dans cet hôpital et de nombreuses actions à venir y auront lieues.",
             "logo": "https://rd.search.yahoo.com/_ylt=A2RSTUf6RS5rxQIAztplAQx.;_ylu=Y29sbwNldS13ZXN0LTEEcG9zAzEEdnRpZAMEc2VjA3Ny/RV=2/RE=1799404282/RO=10/RU=https%3a%2f%2fwww.doctolib.fr%2fhopital-public%2fpoissy%2fcentre-hospitalier-intercommunal-poissy-saint-germain-en-laye/RK=0/RS=I1jQnb5s9GpgwRfey8Ckjx22pmY-",
             "lien": "https://www.ghtyvelinesnord.fr/les-etablissements-de-sante/chi-poissy-saint-germain-en-laye/"
           },
           {
             "nom": "Hôpital François Quesnay",
             "etiquette": "Mantes-La-Jolie",
-            "texte": "Une distribution de jouets pour les enfants malades a été effectuée dans cet hôpital et de nombreuses actions à venir y auront lieues incha'Allah.",
+            "texte": "Une distribution de jouets pour les enfants malades a été effectuée dans cet hôpital et de nombreuses actions à venir y auront lieues.",
             "logo": "https://rd.search.yahoo.com/_ylt=A2RSa9lkRi5r5wIAxgtlAQx.;_ylu=Y29sbwNldS13ZXN0LTEEcG9zAzEEdnRpZAMEc2VjA3Ny/RV=2/RE=1799404388/RO=10/RU=https%3a%2f%2fwww.ghtyvelinesnord.fr%2fservices%2fcardiologie%2fch-mantes-la-jolie%2f/RK=0/RS=uwj0K6JBJdUALuJ8RJIppkrU0A0-",
             "lien": "https://www.ghtyvelinesnord.fr/les-etablissements-de-sante/ch-mantes-la-jolie/"
           }
