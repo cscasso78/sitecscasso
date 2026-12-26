@@ -1,6 +1,6 @@
 /* =====================================================================
    CONTENU DU SITE — Chaque Sourire Compte
-   Généré par l'espace administrateur le 25/12/2026 11:46:44.
+   Généré par l'espace administrateur le 26/12/2026 23:11:44.
    Ne pas modifier à la main : utilisez admin.html.
    ===================================================================== */
 window.SITE_CONTENT = {
@@ -836,5 +836,33 @@ window.SITE_CONTENT = {
       "intro": "Une question, une envie de rejoindre l'aventure ou un projet de partenariat ? Écrivez-nous ou suivez nos actions sur les réseaux.",
       "centre": false
     }
-  ]
+  ],
+  "legal": {
+    "nom": "Chaque Sourire Compte",
+    "forme": "Association loi 1901",
+    "rna": "W781010444",
+    "siege": "23 rue des Brosses, 78200 Magnanville, France",
+    "responsable": "Ayoub Laouar",
+    "qualite": "Président",
+    "hebergeur": "GitHub, Inc. — 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis — github.com",
+    "registrar": "OVH SAS — 2 rue Kellermann, 59100 Roubaix, France — ovhcloud.com",
+    "conservation": "3 ans après le dernier échange",
+    "mis_a_jour_le": "2026-12-26"
+  },
+  "formulaire": {
+    "actif": true,
+    "cle_web3forms": "",
+    "sujets": [
+      "Question générale",
+      "Devenir bénévole",
+      "Adhésion",
+      "Partenariat",
+      "Don",
+      "Presse",
+      "Autre"
+    ]
+  },
+  "stats": {
+    "goatcounter": "chaquesourirecompte"
+  }
 };
