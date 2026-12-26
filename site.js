@@ -270,18 +270,43 @@
       </div>`;
     },
 
-    contact: (s) => `
-      <div class="wrap">
-        ${entete(s)}
-        <div class="contact-grille apparait">
+    contact: (s) => {
+      const F = C.formulaire || {};
+      const avecForm = F.actif !== false;
+      const sujets = (F.sujets || []).filter(Boolean);
+      const blocEmail = `
           <div class="email-bloc">
             <h3>Écrivez-nous</h3>
             <p>Nous répondons à toutes les demandes : bénévolat, partenariats, presse ou simples questions.</p>
             <a class="mail" href="mailto:${esc(k.email)}">${I.mail}${esc(k.email)}</a>
-          </div>
-          <div class="reseaux" id="reseaux"></div>
+          </div>`;
+      if (!avecForm) return `
+      <div class="wrap">
+        ${entete(s)}
+        <div class="contact-grille apparait">${blocEmail}<div class="reseaux" id="reseaux"></div></div>
+      </div>`;
+      return `
+      <div class="wrap">
+        ${entete(s)}
+        <div class="contact-grille avec-formulaire apparait">
+          <form class="formulaire" id="formulaire-contact" novalidate>
+            <h3>Envoyer un message</h3>
+            <div class="ligne">
+              <div><label for="f-nom">Nom et prénom *</label><input id="f-nom" name="nom" required autocomplete="name"></div>
+              <div><label for="f-email">E-mail *</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+            </div>
+            ${sujets.length ? `<div><label for="f-sujet">Objet</label><select id="f-sujet" name="sujet">${sujets.map((x) => `<option>${esc(x)}</option>`).join('')}</select></div>` : ''}
+            <div><label for="f-message">Message *</label><textarea id="f-message" name="message" required></textarea></div>
+            <input class="pot" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label class="accord"><input type="checkbox" id="f-accord" required>
+              <span>J'accepte que mes données soient utilisées uniquement pour répondre à ma demande. <a href="mentions-legales.html#confidentialite">En savoir plus</a></span></label>
+            <div class="etat-envoi" role="status" aria-live="polite"></div>
+            <button class="btn btn-bordeaux" type="submit">${I.mail} Envoyer le message</button>
+          </form>
+          <div class="contact-cote">${blocEmail}<div class="reseaux" id="reseaux"></div></div>
         </div>
-      </div>`,
+      </div>`;
+    },
 
     libre: (s) => `
       <div class="wrap libre-grille${s.image ? ' avec-image' : ''}">
@@ -509,6 +534,51 @@
     });
   }
   decomptes(); setInterval(decomptes, 30000);
+
+  /* --- Formulaire de contact --- */
+  (function formulaire() {
+    const f = $('#formulaire-contact'); if (!f) return;
+    const etat = f.querySelector('.etat-envoi');
+    const bouton = f.querySelector('button[type=submit]');
+    const afficher = (msg, type) => { etat.textContent = msg; etat.className = 'etat-envoi ' + type; };
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const v = (n) => (f.elements[n] ? f.elements[n].value.trim() : '');
+      if (!v('nom') || !v('email') || !v('message')) return afficher('Merci de remplir votre nom, votre e-mail et votre message.', 'erreur');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) return afficher('Cette adresse e-mail ne semble pas valide.', 'erreur');
+      if (!$('#f-accord').checked) return afficher('Merci de cocher la case d\'accord pour l\'utilisation de vos données.', 'erreur');
+      if (f.elements.botcheck.checked) return; // robot
+      const sujet = v('sujet') || 'Message';
+      const cle = (C.formulaire && C.formulaire.cle_web3forms || '').trim();
+      if (!cle) {
+        // Pas encore de service d'envoi configuré : on ouvre la messagerie du visiteur
+        const corps = `${v('message')}\n\n— ${v('nom')} (${v('email')})`;
+        location.href = `mailto:${k.email}?subject=${encodeURIComponent('[Site] ' + sujet)}&body=${encodeURIComponent(corps)}`;
+        return afficher('Votre messagerie va s\'ouvrir avec votre message : il ne reste qu\'à l\'envoyer.', 'ok');
+      }
+      bouton.disabled = true; afficher('Envoi en cours…', 'ok');
+      try {
+        const r = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: cle, subject: '[Site] ' + sujet, from_name: 'Site Chaque Sourire Compte',
+            name: v('nom'), email: v('email'), objet: sujet, message: v('message'), botcheck: false
+          })
+        });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || d.success === false) throw new Error();
+        f.reset();
+        afficher('Merci ! Votre message a bien été envoyé. Nous vous répondrons rapidement.', 'ok');
+      } catch (err) {
+        afficher(`L'envoi n'a pas fonctionné. Vous pouvez nous écrire directement à ${k.email}.`, 'erreur');
+      }
+      bouton.disabled = false;
+    });
+  })();
+
+  /* --- Compteur de visites (si configuré dans l'admin) --- */
+  if (window.CSC_COMPTEUR) window.CSC_COMPTEUR(C);
 
   /* --- En-tête & menu mobile --- */
   const entete_ = $('#entete'), menu = $('#menu'), burger = $('#burger');

@@ -331,6 +331,46 @@
         ] }
       ] },
 
+    { id: 'formulaire', titre: 'Formulaire de contact', icone: 'mail',
+      aide: 'Le formulaire affiché dans la partie Contact. Les messages arrivent par e-mail.',
+      blocs: [
+        { titre: 'Réglages', champs: [
+          { c: 'formulaire.actif', t: 'case', defautVrai: true, l: 'Afficher le formulaire de contact sur le site' },
+          { c: 'formulaire.cle_web3forms', l: 'Clé d\'accès Web3Forms', aide: 'Sans clé, le formulaire ouvre la messagerie du visiteur avec son message déjà écrit. Avec une clé, les messages sont envoyés directement dans votre boîte mail (voir ci-dessous).' },
+          { c: 'formulaire.sujets', l: 'Choix proposés dans « Objet »', t: 'textes', ajout: 'Ajouter un objet' }
+        ] },
+        { titre: 'Obtenir une clé Web3Forms (gratuit, 2 minutes)', champs: [
+          { t: 'note', texte: '1. Allez sur web3forms.com et cliquez sur « Create your Access Key ». 2. Entrez l\'adresse e-mail de l\'association (celle qui recevra les messages). 3. Ouvrez l\'e-mail reçu et copiez la clé (une suite de lettres et de chiffres). 4. Collez-la dans le champ ci-dessus, puis publiez. Pensez à vérifier le dossier « Spam » de la boîte mail les premiers jours.' }
+        ] }
+      ] },
+
+    { id: 'stats', titre: 'Statistiques', icone: 'utilisateurs', special: rubriqueStatistiques,
+      aide: 'Le nombre de visites du site. Ces chiffres ne sont visibles que par le bureau, jamais par le public.' },
+
+    { id: 'legal', titre: 'Mentions légales', icone: 'livre',
+      aide: 'Les informations de la page « Mentions légales et confidentialité » (lien en bas du site). À mettre à jour si le président ou le siège change.',
+      blocs: [
+        { titre: 'Éditeur du site', champs: [
+          { c: 'legal.nom', l: 'Nom de l\'association' },
+          { c: 'legal.forme', l: 'Forme juridique' },
+          { c: 'legal.rna', l: 'Numéro RNA' },
+          { c: 'legal.siege', l: 'Adresse du siège social' }
+        ] },
+        { titre: 'Responsable de la publication', aide: 'En général le ou la président(e) de l\'association.', champs: [
+          { c: 'legal.responsable', l: 'Prénom et nom' },
+          { c: 'legal.qualite', l: 'Fonction', aide: 'Ex. : Président, Présidente' }
+        ] },
+        { titre: 'Hébergement et données', champs: [
+          { c: 'legal.hebergeur', l: 'Hébergeur du site', t: 'textarea', court: true },
+          { c: 'legal.registrar', l: 'Gestionnaire du nom de domaine', t: 'textarea', court: true },
+          { c: 'legal.conservation', l: 'Durée de conservation des messages', aide: 'Ex. : 3 ans après le dernier échange' },
+          { c: 'legal.mis_a_jour_le', l: 'Date de dernière mise à jour', t: 'date' }
+        ] },
+        { titre: 'Voir la page', champs: [
+          { t: 'note', texte: 'La page se trouve à l\'adresse chaquesourirecompte.org/mentions-legales.html. Pour voir vos changements avant de publier, ouvrez mentions-legales.html?apercu=1.' }
+        ] }
+      ] },
+
     { sep: true },
     { id: 'publier', titre: 'Publier', icone: 'etoile', special: rubriquePublier },
     { id: 'parametres', titre: 'Paramètres', icone: 'prevention', special: rubriqueParametres }
@@ -568,6 +608,39 @@
     c.append(el('div', { class: 'bloc' },
       el('span', { class: 'aide' }, 'Utilisez ↑ et ↓ pour changer l\'ordre. Cliquez sur une partie pour la régler. Vérifiez le résultat avec « Aperçu du site ».'),
       champListe(f, d)));
+  }
+
+  function rubriqueStatistiques(c) {
+    d.stats = d.stats || {};
+    const code = () => String(d.stats.goatcounter || '').trim().toLowerCase();
+    const bloc1 = el('div', { class: 'bloc' }, el('h3', {}, 'Voir les statistiques'));
+    if (code()) {
+      bloc1.append(
+        el('span', { class: 'aide' }, 'Le tableau de bord s\'ouvre sur GoatCounter. Connectez-vous avec l\'e-mail et le mot de passe du compte GoatCounter de l\'association.'),
+        el('div', { class: 'ligne-boutons' },
+          el('a', { class: 'btn btn-bordeaux', href: `https://${code()}.goatcounter.com`, target: '_blank', rel: 'noopener' }, 'Ouvrir le tableau de bord ↗')));
+    } else {
+      bloc1.append(el('div', { class: 'encadre' }, 'Le compteur n\'est pas encore activé. Suivez les étapes ci-dessous.'));
+    }
+    c.append(bloc1);
+
+    const b2 = el('div', { class: 'bloc' }, el('h3', {}, 'Activer le compteur (une seule fois)'),
+      el('ol', { class: 'etapes-pub' },
+        el('li', {}, el('span', { html: 'Allez sur <b>goatcounter.com</b> et cliquez sur <b>Sign up</b>. Service gratuit pour les associations, sans publicité et sans cookies.' })),
+        el('li', {}, el('span', { html: 'Dans <b>Code</b>, choisissez un nom court, par exemple <code>chaquesourirecompte</code>. Utilisez l\'e-mail de l\'association et un mot de passe à garder précieusement.' })),
+        el('li', {}, el('span', {}, 'Recopiez ce code ci-dessous, puis publiez les modifications.'))));
+    b2.append(champ({ c: 'goatcounter', l: 'Code GoatCounter', aide: 'Uniquement le code, ex. : chaquesourirecompte (sans « https:// » ni « .goatcounter.com »)' }, d.stats));
+    c.append(b2);
+
+    const exclu = localStorage.getItem('skipgc') === 't';
+    c.append(el('div', { class: 'bloc' }, el('h3', {}, 'Ne pas compter mes propres visites'),
+      el('span', { class: 'aide' }, 'À faire sur chaque ordinateur ou téléphone utilisé par un membre du bureau, pour que vos visites ne gonflent pas les chiffres.'),
+      el('div', { class: 'ligne-boutons' },
+        el('button', { class: 'btn ' + (exclu ? 'btn-contour' : 'btn-vert'), onclick: () => {
+          exclu ? localStorage.removeItem('skipgc') : localStorage.setItem('skipgc', 't');
+          toast(exclu ? 'Vos visites seront de nouveau comptées sur cet appareil.' : 'Vos visites ne seront plus comptées sur cet appareil.', 'ok');
+          ouvrir('stats');
+        } }, exclu ? 'Recompter mes visites sur cet appareil' : 'Ne plus compter mes visites sur cet appareil'))));
   }
 
   /* ---------------- Affichage des rubriques ---------------- */

@@ -153,6 +153,40 @@ window.CSC_MIGRER = function (C) {
     };
   }
 
+  /* --- Mentions légales, formulaire de contact, statistiques --- */
+  if (!C.legal) {
+    C.legal = {
+      nom: 'Chaque Sourire Compte',
+      forme: 'Association loi 1901',
+      rna: 'W781010444',
+      siege: '23 rue des Brosses, 78200 Magnanville, France',
+      responsable: 'Ayoub Laouar',
+      qualite: 'Président',
+      hebergeur: 'GitHub, Inc. — 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis — github.com',
+      registrar: 'OVH SAS — 2 rue Kellermann, 59100 Roubaix, France — ovhcloud.com',
+      conservation: '3 ans après le dernier échange',
+      mis_a_jour_le: '2026-12-26'
+    };
+  }
+  if (!C.formulaire) {
+    C.formulaire = {
+      actif: true,
+      cle_web3forms: '',
+      sujets: ['Question générale', 'Devenir bénévole', 'Adhésion', 'Partenariat', 'Don', 'Presse', 'Autre']
+    };
+  }
+  if (!C.stats) C.stats = { goatcounter: '' };
+
+  // Complète les informations encore « à compléter » (sans toucher à ce qui a été écrit)
+  const remplir = (libelle, valeur) => {
+    const e = (C.infos.elements || []).find((x) => (x.libelle || '').toLowerCase() === libelle.toLowerCase());
+    if (e && /^\s*à compléter\s*$/i.test(e.valeur || '')) e.valeur = valeur;
+  };
+  remplir('Siège social', '23 rue des Brosses, 78200 Magnanville');
+  remplir('Numéro RNA', 'W781010444');
+  const pres = (C.bureau.membres || []).find((m) => /^président/i.test(m.role || '') && /^\s*nom à compléter\s*$/i.test(m.nom || ''));
+  if (pres) { pres.nom = 'Ayoub Laouar'; pres.role = 'Président'; }
+
   /* --- Ordre des parties de la page --- */
   if (!Array.isArray(C.sections)) {
     const N = window.CSC_NOUVELLE_PARTIE;

@@ -51,3 +51,11 @@ Il suffira ensuite de coller son adresse dans le champ « Mise à jour automatiq
 Le mot de passe de l'espace admin évite les modifications par erreur, mais ce n'est pas une protection forte.
 La vraie protection, c'est l'accès à l'hébergement ou la clé GitHub : sans eux, personne ne peut changer le site en ligne.
 Ne partagez la clé GitHub qu'avec les membres du bureau.
+
+## Mentions légales, formulaire et statistiques
+
+- **Mentions légales** : page `mentions-legales.html` (lien en bas du site). Les informations se modifient dans l'onglet « Mentions légales » de l'admin.
+- **Formulaire de contact** : onglet « Formulaire de contact ». Sans clé Web3Forms, il ouvre la messagerie du visiteur ; avec une clé (gratuite sur web3forms.com), les messages arrivent directement par e-mail.
+- **Statistiques de visites** : onglet « Statistiques ». Compteur GoatCounter, sans cookies, visible uniquement par le bureau.
+- **Page 404** : `404.html`, affichée automatiquement par GitHub quand une adresse n'existe pas.
+- Les polices d'écriture sont hébergées sur le site (`polices.css` et fichiers `police-*.woff2`) : ne pas les supprimer.

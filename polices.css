@@ -1,0 +1,5 @@
+/* Polices hébergées directement sur le site (aucune connexion à Google)
+   EB Garamond et Inter — licence SIL Open Font License */
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400 800;font-display:swap;src:url(police-garamond.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400 800;font-display:swap;src:url(police-garamond-italique.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(police-inter.woff2) format('woff2')}
