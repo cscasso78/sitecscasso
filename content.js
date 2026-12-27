@@ -1,6 +1,6 @@
 /* =====================================================================
    CONTENU DU SITE — Chaque Sourire Compte
-   Généré par l'espace administrateur le 27/12/2026 00:33:45.
+   Généré par l'espace administrateur le 27/12/2026 17:57:12.
    Ne pas modifier à la main : utilisez admin.html.
    ===================================================================== */
 window.SITE_CONTENT = {
@@ -136,7 +136,7 @@ window.SITE_CONTENT = {
       {
         "date": "2025",
         "titre": "Premières actions dans le Mantois et à Paris",
-        "texte": "Maraudes, collectes alimentaires et premières actions solidaires. Des enseignes comme Hmarket nous rejoignent comme partenaires."
+        "texte": "Maraudes, collectes alimentaires et premières actions solidaires. Des enseignes comme Hmarket et L'excellence nous rejoignent comme partenaires. De nombreuses maraudes ont été réalisées auprès des foyers du mantois."
       },
       {
         "date": "Mars 2026",
