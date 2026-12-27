@@ -491,3 +491,46 @@ body.bloque{overflow:hidden}
 .formulaire .etat-envoi.erreur{display:block;background:#FBEFEF;color:#A12828}
 @media (max-width:860px){.contact-grille.avec-formulaire{grid-template-columns:1fr}.formulaire{padding:30px 22px}}
 @media (max-width:560px){.formulaire .ligne{grid-template-columns:1fr}}
+
+/* ==========================================================
+   Ajustements d'affichage : ordinateur, tablette, téléphone
+   ========================================================== */
+
+/* Notre histoire — ordinateur : la date ne touche plus la frise */
+@media (min-width:861px){
+  .frise::before{left:200px}
+  .etape{grid-template-columns:200px 1fr;gap:60px}
+  .etape::before{left:195px}
+  .etape .date{padding-right:34px}
+}
+/* Notre histoire — tablette et téléphone : frise à gauche, date au-dessus du titre */
+@media (max-width:860px){
+  .etape .date{font-size:1.15rem;padding:0;margin-bottom:2px}
+  .etape::before{top:7px}
+}
+
+/* Chiffres : la taille des nombres s'adapte à la largeur de chaque case */
+.chiffre{container-type:inline-size;min-width:0;padding-left:14px;padding-right:14px}
+.chiffre b{white-space:nowrap;font-size:3rem;font-size:clamp(1.5rem,23cqi,3rem)}
+.chiffre span{overflow-wrap:break-word}
+@media (min-width:861px){ .chiffres-grille{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))} }
+@media (max-width:860px){
+  .chiffres-grille{grid-template-columns:repeat(3,1fr)}
+  .chiffre{padding:34px 10px}
+  .chiffre:nth-child(3n){border-right:0}
+}
+@media (max-width:560px){
+  .chiffres-grille{grid-template-columns:repeat(2,1fr)}
+  .chiffre{padding:28px 8px}
+  .chiffre:nth-child(3n){border-right:1px solid var(--ligne)}
+  .chiffre:nth-child(2n){border-right:0}
+  .chiffre span{font-size:.7rem;letter-spacing:.1em}
+}
+
+/* « Écrivez-nous » : l'adresse e-mail reste sur une ligne */
+.email-bloc{container-type:inline-size;min-width:0}
+.email-bloc a.mail{word-break:normal;overflow-wrap:anywhere;font-size:1.05rem;font-size:min(1.05rem,calc((100cqi - 36px) / 19))}
+@media (max-width:560px){
+  .email-bloc,.avec-formulaire .email-bloc{padding:30px 22px}
+  .email-bloc h3{font-size:1.7rem}
+}
