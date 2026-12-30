@@ -1,6 +1,6 @@
 /* =====================================================================
    CONTENU DU SITE — Chaque Sourire Compte
-   Généré par l'espace administrateur le 27/12/2026 18:07:11.
+   Généré par l'espace administrateur le 30/12/2026 20:45:01.
    Ne pas modifier à la main : utilisez admin.html.
    ===================================================================== */
 window.SITE_CONTENT = {
@@ -77,7 +77,7 @@ window.SITE_CONTENT = {
       },
       {
         "libelle": "Abonnés TikTok",
-        "valeur": 2058,
+        "valeur": 2054,
         "avant": "",
         "apres": "",
         "reseau": "tiktok"
@@ -98,7 +98,7 @@ window.SITE_CONTENT = {
       },
       {
         "libelle": "Abonnés Facebook",
-        "valeur": 654,
+        "valeur": 650,
         "avant": "",
         "apres": "",
         "reseau": "facebook"
@@ -465,6 +465,13 @@ window.SITE_CONTENT = {
             "texte": "Une distribution de jouets pour les enfants malades a été effectuée dans cet hôpital et de nombreuses actions à venir y auront lieues.",
             "logo": "https://rd.search.yahoo.com/_ylt=A2RSa9lkRi5r5wIAxgtlAQx.;_ylu=Y29sbwNldS13ZXN0LTEEcG9zAzEEdnRpZAMEc2VjA3Ny/RV=2/RE=1799404388/RO=10/RU=https%3a%2f%2fwww.ghtyvelinesnord.fr%2fservices%2fcardiologie%2fch-mantes-la-jolie%2f/RK=0/RS=uwj0K6JBJdUALuJ8RJIppkrU0A0-",
             "lien": "https://www.ghtyvelinesnord.fr/les-etablissements-de-sante/ch-mantes-la-jolie/"
+          },
+          {
+            "nom": "Hôpital de Pédiatrie et de Rééducation",
+            "etiquette": "Bullion",
+            "texte": "Une distribution de jouets pour les enfants malades a été effectuée dans cet hôpital et de nombreuses actions à venir y auront lieues.",
+            "logo": "",
+            "lien": "https://www.hpr-bullion.fr/"
           }
         ]
       },
